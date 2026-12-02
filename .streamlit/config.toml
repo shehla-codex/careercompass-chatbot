@@ -1,0 +1,12 @@
+# CareerCompass Streamlit Theme Configuration
+# Palette:
+#   Royal Blue (primary / deep accent): #4169E1 / #1F3FAE
+#   Beige / Lighter Beige:              #E8DCC4 / #F5F0E1
+#   Dark Navy (text):                   #14213D
+
+[theme]
+primaryColor = "#4169E1"
+backgroundColor = "#E8DCC4"
+secondaryBackgroundColor = "#F5F0E1"
+textColor = "#14213D"
+font = "sans serif"

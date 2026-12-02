@@ -1,0 +1,6 @@
+scikit-learn
+rapidfuzz
+streamlit
+pandas
+numpy
+pytest
