@@ -1,3 +1,2835 @@
 {
-  "_description": "Knowledge base skeleton for CareerCompass covering the 10 career fields (Computer Science/IT/AI, Electrical Engineering, Mechanical Engineering, Civil Engineering, Business & Management, Accounting & Finance, Medical & Pharmacy, Media & Design, Law, and Psychology & Education), including skills, Pakistani degree pathways, certifications, entry tests, roadmaps, and mock interview prompts."
+  "disclaimer": "All salary ranges, scholarship eligibility criteria, university admission rules, certification costs, and exam requirements listed in this knowledge base are approximate and subject to change. Please verify current details directly from official university portals, HEC, PEC, testing bodies, and scholarship websites.",
+  "careers": [
+    {
+      "id": "software-engineer",
+      "name": "Software Engineer",
+      "field": "Computer Science/IT/AI",
+      "description": "Designs, builds, tests, and maintains web, mobile, and enterprise software applications. Solves real-world problems by turning user needs into reliable, scalable code.",
+      "required_skills": [
+        "Python / Java / JavaScript",
+        "Data Structures & Algorithms",
+        "Object-Oriented Programming",
+        "SQL & Databases",
+        "Git & Version Control",
+        "REST APIs & Web Frameworks",
+        "Software Testing & Debugging",
+        "Problem Solving & Teamwork"
+      ],
+      "interests": [
+        "coding",
+        "problem solving",
+        "technology",
+        "building apps",
+        "logic",
+        "design"
+      ],
+      "personality_traits": [
+        "Analytical",
+        "Detail-oriented",
+        "Curious",
+        "Patient",
+        "Adaptable",
+        "Collaborative"
+      ],
+      "pakistan_scope": "Strong demand across software houses and product companies in Lahore, Karachi, Islamabad, and Rawalpindi, as well as remote roles for US/EU/Gulf startups.",
+      "abroad_scope": "High global demand in North America, Europe, the UK, UAE, and Australia with strong skilled-migration and remote-work pathways.",
+      "certifications_and_exams": [
+        "University entry tests (NET, FAST, NAT, ECAT - verify per university)",
+        "AWS Certified Developer / Cloud Practitioner",
+        "Microsoft Certified: Azure Developer Associate",
+        "Oracle Certified Associate (Java)",
+        "Meta Back-End / Front-End Developer Certificate"
+      ],
+      "higher_study_options": [
+        "MS Computer Science / Software Engineering (NUST, FAST, LUMS, COMSATS, UET)",
+        "HEC Overseas / Indigenous Scholarships (verify current batches)",
+        "Fulbright Scholarship (USA - MS/PhD)",
+        "Chevening Scholarship (UK - 1-year Master's)",
+        "DAAD Scholarships (Germany)"
+      ],
+      "freelancing_options": "Very strong on Upwork, Fiverr, Toptal, and direct international remote contracts (web/mobile apps, SaaS, APIs).",
+      "salary_range_pkr": {
+        "entry": "PKR 80,000 - 160,000/month (approx., verify)",
+        "mid": "PKR 200,000 - 450,000/month (approx., verify)",
+        "senior": "PKR 500,000 - 1,100,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering, ICS, or A-Levels (with Mathematics) and prepare for CS entry tests.",
+        "Earn a 4-year BS in Computer Science or Software Engineering (NCEAC-accredited university).",
+        "Master core programming (Python/Java/JS), data structures, algorithms, and Git.",
+        "Build 3-4 full-stack or mobile portfolio projects hosted on GitHub.",
+        "Complete a summer internship at a Pakistani software house or tech startup.",
+        "Learn cloud basics, automated testing, and system design fundamentals.",
+        "Apply for Junior Software Engineer roles or international remote/freelance gigs."
+      ],
+      "common_roman_urdu_keywords": [
+        "software",
+        "coding",
+        "programming",
+        "app banana",
+        "website banana",
+        "developer",
+        "computer",
+        "code likhna",
+        "IT"
+      ]
+    },
+    {
+      "id": "ai-ml-engineer",
+      "name": "AI / Machine Learning Engineer",
+      "field": "Computer Science/IT/AI",
+      "description": "Develops intelligent systems, predictive models, and generative AI applications using machine learning and deep learning. Bridges research algorithms with production software.",
+      "required_skills": [
+        "Python Programming",
+        "Linear Algebra, Calculus & Probability",
+        "Scikit-Learn, PyTorch / TensorFlow",
+        "Natural Language Processing & Computer Vision",
+        "Data Preprocessing & Feature Engineering",
+        "Model Deployment & MLOps",
+        "SQL & Big Data Basics",
+        "Critical & Analytical Thinking"
+      ],
+      "interests": [
+        "artificial intelligence",
+        "math",
+        "coding",
+        "research",
+        "automation",
+        "problem solving"
+      ],
+      "personality_traits": [
+        "Inquisitive",
+        "Mathematical",
+        "Persistent",
+        "Experimental",
+        "Detail-oriented"
+      ],
+      "pakistan_scope": "Growing demand in AI startups, fintech, telecom, healthcare tech, and R&D labs in Islamabad, Lahore, and Karachi, though entry-level roles are competitive.",
+      "abroad_scope": "Very high demand globally in tech hubs across the US, UK, Germany, Canada, Singapore, and UAE for ML, NLP, and LLM engineers.",
+      "certifications_and_exams": [
+        "University entry tests (NUST NET, FAST, GIKI, PIEAS, NAT - verify)",
+        "DeepLearning.AI Machine Learning / Deep Learning Specialization",
+        "AWS Certified Machine Learning - Specialty",
+        "Google Professional Machine Learning Engineer",
+        "GRE General (for MS/PhD abroad)"
+      ],
+      "higher_study_options": [
+        "MS / PhD in Artificial Intelligence or Machine Learning (NUST, LUMS, FAST, GIKI)",
+        "Fulbright Scholarship (USA)",
+        "Erasmus Mundus Joint Master Degrees (EU)",
+        "DAAD Research & Master's Scholarships (Germany)",
+        "HEC Overseas PhD Scholarships (verify active schemes)"
+      ],
+      "freelancing_options": "Strong opportunities in LLM chatbots, automation workflows, computer vision prototypes, and custom ML models on Upwork and global remote platforms.",
+      "salary_range_pkr": {
+        "entry": "PKR 100,000 - 180,000/month (approx., verify)",
+        "mid": "PKR 250,000 - 550,000/month (approx., verify)",
+        "senior": "PKR 550,000 - 1,200,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc/ICS/A-Levels with strong Mathematics and apply to BS AI, BS CS, or BS Data Science.",
+        "Build strong foundations in Python, linear algebra, probability, and statistics.",
+        "Learn classical ML algorithms with scikit-learn and data handling with pandas/numpy.",
+        "Advance into deep learning (PyTorch/TensorFlow), NLP, or computer vision projects.",
+        "Participate in Kaggle competitions or publish open-source AI demos/research.",
+        "Complete an AI/ML internship and learn model deployment (FastAPI, Docker, cloud).",
+        "Apply for Junior ML Engineer / AI Developer roles or MS/PhD research tracks."
+      ],
+      "common_roman_urdu_keywords": [
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "chatbot",
+        "smart system",
+        "robot",
+        "deep learning",
+        "python",
+        "automation"
+      ]
+    },
+    {
+      "id": "data-scientist",
+      "name": "Data Scientist",
+      "field": "Computer Science/IT/AI",
+      "description": "Analyzes large datasets to uncover patterns, build statistical models, and guide business decisions. Combines statistics, programming, and storytelling with data.",
+      "required_skills": [
+        "Python / R Programming",
+        "Statistics & Hypothesis Testing",
+        "SQL & Data Warehousing",
+        "Pandas, NumPy & Data Visualization",
+        "Power BI / Tableau",
+        "Machine Learning Modeling",
+        "Data Cleaning & ETL",
+        "Business Communication"
+      ],
+      "interests": [
+        "data",
+        "numbers",
+        "statistics",
+        "business insights",
+        "coding",
+        "problem solving"
+      ],
+      "personality_traits": [
+        "Analytical",
+        "Curious",
+        "Communicative",
+        "Skeptical",
+        "Structured"
+      ],
+      "pakistan_scope": "Steady demand in banking, telecom (Jazz, Zong, Telenor), e-commerce, ride-hailing, and analytics consulting firms across major Pakistani cities.",
+      "abroad_scope": "High global demand across finance, retail, healthcare, and technology companies in the Middle East, Europe, North America, and Australia.",
+      "certifications_and_exams": [
+        "Microsoft Certified: Power BI Data Analyst Associate",
+        "Google Data Analytics Professional Certificate",
+        "IBM Data Science Professional Certificate",
+        "AWS Certified Data Engineer - Associate",
+        "GAT General / GRE (for MS admissions - verify)"
+      ],
+      "higher_study_options": [
+        "MS Data Science / Business Analytics (LUMS, IBA, NUST, FAST)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "DAAD Scholarships (Germany)",
+        "HEC Indigenous / Overseas Scholarships (verify)"
+      ],
+      "freelancing_options": "Good demand on Upwork and Fiverr for Power BI/Tableau dashboards, Python data analysis, scraping, and forecasting projects.",
+      "salary_range_pkr": {
+        "entry": "PKR 90,000 - 170,000/month (approx., verify)",
+        "mid": "PKR 220,000 - 500,000/month (approx., verify)",
+        "senior": "PKR 500,000 - 1,000,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate (ICS/FSc/A-Levels) with Mathematics and enroll in BS Data Science, CS, or Statistics.",
+        "Learn SQL, Excel, Python, pandas, and core probability and statistics.",
+        "Master data visualization tools such as Matplotlib, Seaborn, Power BI, or Tableau.",
+        "Build end-to-end analytics projects using public or Pakistan-relevant datasets.",
+        "Learn supervised/unsupervised ML and experiment evaluation metrics.",
+        "Secure an internship as a Data Analyst or Junior Data Scientist.",
+        "Transition into full-time Data Scientist or Analytics Consultant positions."
+      ],
+      "common_roman_urdu_keywords": [
+        "data",
+        "data science",
+        "data analyst",
+        "graphs",
+        "numbers",
+        "statistics",
+        "dashboard",
+        "excel",
+        "report banana"
+      ]
+    },
+    {
+      "id": "cybersecurity-analyst",
+      "name": "Cybersecurity Analyst",
+      "field": "Computer Science/IT/AI",
+      "description": "Protects networks, servers, cloud systems, and applications from cyberattacks and data breaches. Monitors security threats, tests vulnerabilities, and responds to incidents.",
+      "required_skills": [
+        "Computer Networks (TCP/IP, DNS, Firewalls)",
+        "Linux & Windows Administration",
+        "Vulnerability Assessment & Penetration Testing",
+        "SIEM & Threat Monitoring",
+        "Python / Bash Scripting",
+        "Web Application Security (OWASP)",
+        "Cloud Security Fundamentals",
+        "Incident Response & Risk Assessment"
+      ],
+      "interests": [
+        "security",
+        "networking",
+        "hacking ethically",
+        "problem solving",
+        "investigation",
+        "technology"
+      ],
+      "personality_traits": [
+        "Vigilant",
+        "Ethical",
+        "Calm under pressure",
+        "Investigative",
+        "Methodical"
+      ],
+      "pakistan_scope": "Increasing demand in banks, fintechs, telecoms, government cyber agencies, and MSSPs, especially after stricter State Bank of Pakistan cybersecurity compliance.",
+      "abroad_scope": "Critical shortage of skilled professionals worldwide, with strong opportunities in the UAE, Saudi Arabia, UK, US, and Europe.",
+      "certifications_and_exams": [
+        "CompTIA Security+",
+        "Certified Ethical Hacker (CEH)",
+        "Cisco Certified CyberOps Associate / CCNA",
+        "ISC2 Certified in Cybersecurity (CC) / CISSP (senior)",
+        "Offensive Security Certified Professional (OSCP)"
+      ],
+      "higher_study_options": [
+        "MS Information / Cyber Security (NUST, Air University, FAST, UET)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "DAAD / Erasmus Scholarships (Europe)",
+        "HEC Scholarships (verify current programs)"
+      ],
+      "freelancing_options": "Available via bug bounty platforms (HackerOne, Bugcrowd), security audits, and vulnerability assessments for international clients.",
+      "salary_range_pkr": {
+        "entry": "PKR 80,000 - 150,000/month (approx., verify)",
+        "mid": "PKR 200,000 - 450,000/month (approx., verify)",
+        "senior": "PKR 450,000 - 950,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete ICS/FSc/A-Levels and pursue a BS in Cyber Security, Computer Science, or IT.",
+        "Build strong fundamentals in operating systems (Linux/Windows) and computer networking.",
+        "Practice hands-on labs on TryHackMe, Hack The Box, and OWASP security challenges.",
+        "Learn scripting (Python/Bash) and security tools like Wireshark, Nmap, and Burp Suite.",
+        "Earn an entry-level certification such as ISC2 CC or CompTIA Security+.",
+        "Gain experience through a SOC (Security Operations Center) or IT security internship.",
+        "Specialize in SOC analysis, penetration testing, or cloud security."
+      ],
+      "common_roman_urdu_keywords": [
+        "cyber security",
+        "hacking",
+        "ethical hacking",
+        "network",
+        "security",
+        "data bachana",
+        "hack",
+        "system security"
+      ]
+    },
+    {
+      "id": "power-systems-engineer",
+      "name": "Power Systems Engineer",
+      "field": "Electrical Engineering",
+      "description": "Designs, operates, and maintains electricity generation, transmission, distribution, and solar/renewable power grids. Ensures reliable and efficient energy supply for cities and industries.",
+      "required_skills": [
+        "Power System Analysis & Protection",
+        "High Voltage & Substation Design",
+        "ETAP / PSS-E / MATLAB Simulink",
+        "Solar PV & Renewable Integration",
+        "AutoCAD Electrical",
+        "Circuit Theory & Power Electronics",
+        "Safety Standards (IEC / IEEE / PEC)",
+        "Technical Report Writing"
+      ],
+      "interests": [
+        "electricity",
+        "solar energy",
+        "grids",
+        "problem solving",
+        "fieldwork",
+        "hardware"
+      ],
+      "personality_traits": [
+        "Responsible",
+        "Safety-conscious",
+        "Analytical",
+        "Practical",
+        "Methodical"
+      ],
+      "pakistan_scope": "Core opportunities in WAPDA, NTDC, DISCOs (LESCO, IESCO, K-Electric), IPPs, solar EPC companies, and industrial plants across Pakistan.",
+      "abroad_scope": "Strong demand in Saudi Arabia, UAE, Qatar, UK, Australia, and Germany, particularly in renewable energy and grid modernization.",
+      "certifications_and_exams": [
+        "PEC Registration (Registered Engineer / Professional Engineer EPE - verify)",
+        "NTS GAT / ECAT / NET (for admissions & public sector jobs - verify)",
+        "NEBOSH / IOSH Occupational Safety",
+        "Certified Energy Manager (CEM)",
+        "PMP (for senior project roles)"
+      ],
+      "higher_study_options": [
+        "MS Electrical Power Engineering (UET, NUST, PIEAS, NED, GIKI)",
+        "HEC Overseas Scholarships (verify current calls)",
+        "DAAD Scholarships (Germany - strong in renewable energy)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)"
+      ],
+      "freelancing_options": "Limited for grid operations, though solar PV sizing, AutoCAD electrical layouts, and ETAP simulations exist on freelance platforms.",
+      "salary_range_pkr": {
+        "entry": "PKR 55,000 - 110,000/month (approx., verify)",
+        "mid": "PKR 130,000 - 300,000/month (approx., verify)",
+        "senior": "PKR 320,000 - 700,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering (or equivalent) and pass ECAT/NET/entry tests.",
+        "Earn a PEC-accredited 4-year BE/BS in Electrical Engineering (Power specialization).",
+        "Register with the Pakistan Engineering Council (PEC) as a Registered Engineer.",
+        "Learn power simulation and drafting software (ETAP, MATLAB, AutoCAD Electrical).",
+        "Complete internships at power utilities, grid stations, or solar EPC firms.",
+        "Start as a Trainee/Junior Electrical Engineer in utilities, manufacturing, or solar.",
+        "Gain field experience and pursue PEC Professional Engineer (PE) status or MS."
+      ],
+      "common_roman_urdu_keywords": [
+        "bijli",
+        "electrical",
+        "power",
+        "solar",
+        "wapda",
+        "grid",
+        "transformer",
+        "current",
+        "tar"
+      ]
+    },
+    {
+      "id": "embedded-iot-engineer",
+      "name": "Embedded Systems & IoT Engineer",
+      "field": "Electrical Engineering",
+      "description": "Builds firmware, microcontroller-based hardware, and connected IoT devices for smart electronics and industrial equipment. Combines hardware circuit design with low-level programming.",
+      "required_skills": [
+        "C / C++ & Embedded C",
+        "Microcontrollers (ARM, STM32, ESP32, Arduino)",
+        "PCB Design (Altium / KiCad / Eagle)",
+        "Communication Protocols (SPI, I2C, UART, MQTT)",
+        "Digital Logic & Microprocessors",
+        "RTOS & Firmware Debugging",
+        "Sensors, Actuators & Lab Testing",
+        "Python for Automation & Testing"
+      ],
+      "interests": [
+        "electronics",
+        "hardware",
+        "coding",
+        "robotics",
+        "IoT",
+        "tinkering"
+      ],
+      "personality_traits": [
+        "Hands-on",
+        "Patient",
+        "Curious",
+        "Detail-oriented",
+        "Inventive"
+      ],
+      "pakistan_scope": "Niche but growing roles in defense/aerospace R&D, smart metering, agri-tech/IoT startups, and hardware design houses in Islamabad, Lahore, and Karachi.",
+      "abroad_scope": "Strong demand in semiconductor, automotive, medical device, and consumer electronics industries in Germany, US, UK, and East Asia.",
+      "certifications_and_exams": [
+        "PEC Registration (for BE/BS Electrical/Computer Engineering)",
+        "ARM Accredited Engineer (verify availability)",
+        "Cisco IoT / Networking Fundamentals",
+        "IPC PCB Design Certification (optional)",
+        "University entry tests (ECAT, NET, GIKI, PIEAS - verify)"
+      ],
+      "higher_study_options": [
+        "MS Embedded Systems / Electrical / Computer Engineering (NUST, GIKI, LUMS, UET)",
+        "DAAD Scholarships (Germany - strong embedded/automotive sector)",
+        "Fulbright Scholarship (USA)",
+        "Erasmus Mundus Master's (EU)",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "Good niche demand on Upwork and Fiverr for PCB layout, ESP32/STM32 firmware, and IoT hardware prototyping.",
+      "salary_range_pkr": {
+        "entry": "PKR 70,000 - 130,000/month (approx., verify)",
+        "mid": "PKR 160,000 - 350,000/month (approx., verify)",
+        "senior": "PKR 350,000 - 750,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering (or ICS where accepted - verify university rules) and clear engineering entry tests.",
+        "Complete a 4-year BE/BS in Electrical, Electronics, or Computer Engineering.",
+        "Master C/C++, digital electronics, and microcontroller programming (ESP32, STM32).",
+        "Learn schematic capture and PCB layout in KiCad or Altium Designer.",
+        "Build hardware/IoT final-year and personal projects with sensors and cloud dashboards.",
+        "Intern at an R&D lab, defense tech organization, or IoT startup.",
+        "Apply for Embedded Firmware Engineer or Hardware Design Engineer roles."
+      ],
+      "common_roman_urdu_keywords": [
+        "electronics",
+        "circuit",
+        "chip",
+        "microcontroller",
+        "arduino",
+        "robot",
+        "hardware",
+        "iot",
+        "embedded"
+      ]
+    },
+    {
+      "id": "telecom-network-engineer",
+      "name": "Telecommunications & Network Engineer",
+      "field": "Electrical Engineering",
+      "description": "Plans, configures, and optimizes wired, wireless, fiber-optic, and 4G/5G communication networks. Keeps internet, mobile, and enterprise connectivity fast and reliable.",
+      "required_skills": [
+        "Networking Protocols (TCP/IP, BGP, OSPF, MPLS)",
+        "RF Engineering & 4G/5G Wireless",
+        "Fiber Optics & Transmission Systems",
+        "Cisco / Huawei Router & Switch Configuration",
+        "Network Troubleshooting & Monitoring",
+        "Linux & Network Automation (Python)",
+        "Signal Processing Basics",
+        "Vendor & Cross-Team Coordination"
+      ],
+      "interests": [
+        "networking",
+        "telecom",
+        "internet",
+        "hardware",
+        "problem solving",
+        "technology"
+      ],
+      "personality_traits": [
+        "Systematic",
+        "Calm under pressure",
+        "Communicative",
+        "Analytical",
+        "Dependable"
+      ],
+      "pakistan_scope": "Established hiring with telecom operators (Jazz, Zong, PTCL, Telenor, Ufone), vendors (Huawei, Ericsson, Nokia), ISPs, and enterprise IT departments.",
+      "abroad_scope": "Solid demand in the Middle East (UAE, Saudi Arabia), Europe, and North America for 5G, cloud networking, and enterprise infrastructure engineers.",
+      "certifications_and_exams": [
+        "Cisco CCNA / CCNP Enterprise",
+        "Huawei HCIA / HCIP Datacom or 5G",
+        "PEC Registration (for BE/BS Engineering graduates)",
+        "Juniper JNCIA / AWS Advanced Networking",
+        "ITIL Foundation"
+      ],
+      "higher_study_options": [
+        "MS Telecommunication / Electrical Engineering (NUST, UET, FAST, NED)",
+        "Fulbright Scholarship (USA)",
+        "DAAD Scholarships (Germany)",
+        "Chevening Scholarship (UK)",
+        "HEC Scholarships (verify current programs)"
+      ],
+      "freelancing_options": "Moderate opportunities for remote network configuration, VPN/firewall setup, and Cisco/MikroTik troubleshooting.",
+      "salary_range_pkr": {
+        "entry": "PKR 60,000 - 120,000/month (approx., verify)",
+        "mid": "PKR 150,000 - 340,000/month (approx., verify)",
+        "senior": "PKR 350,000 - 750,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering / ICS (verify eligibility per university) and pass entry tests.",
+        "Earn a BS/BE in Electrical (Telecom) Engineering or Telecommunication Engineering.",
+        "Build strong fundamentals in computer networks, RF communication, and fiber optics.",
+        "Prepare for industry certifications such as Cisco CCNA or Huawei HCIA.",
+        "Intern at a telecom operator, ISP, or network vendor.",
+        "Start as a NOC Engineer, RF Engineer, or Junior Network Engineer.",
+        "Advance toward CCNP, cloud networking, or 5G network architecture."
+      ],
+      "common_roman_urdu_keywords": [
+        "telecom",
+        "network",
+        "internet",
+        "wifi",
+        "5g",
+        "tower",
+        "signal",
+        "router",
+        "fiber"
+      ]
+    },
+    {
+      "id": "control-automation-engineer",
+      "name": "Control & Automation Engineer",
+      "field": "Electrical Engineering",
+      "description": "Designs automated control systems using PLCs, SCADA, and industrial instrumentation for factories and process plants. Improves industrial safety, precision, and productivity.",
+      "required_skills": [
+        "PLC Programming (Siemens, Allen-Bradley)",
+        "SCADA & HMI Systems",
+        "Industrial Instrumentation & Sensors",
+        "Control Systems & PID Tuning",
+        "Motor Drives (VFD) & Electrical Panels",
+        "MATLAB / Simulink",
+        "Troubleshooting & Commissioning",
+        "Industrial Safety Standards"
+      ],
+      "interests": [
+        "automation",
+        "factories",
+        "machines",
+        "control systems",
+        "electronics",
+        "problem solving"
+      ],
+      "personality_traits": [
+        "Logical",
+        "Hands-on",
+        "Safety-focused",
+        "Persistent",
+        "Detail-oriented"
+      ],
+      "pakistan_scope": "Consistent demand in textile mills, cement, fertilizer, food/beverage (Nestle, Unilever), pharma, and oil & gas companies across Punjab and Sindh.",
+      "abroad_scope": "Strong demand in Saudi Arabia, UAE, Qatar, Germany, and Canada across oil & gas, manufacturing, and robotics.",
+      "certifications_and_exams": [
+        "PEC Registration (Registered / Professional Engineer)",
+        "Siemens TIA Portal / Certified Automation Training",
+        "ISA Certified Automation Professional (CAP)",
+        "NEBOSH / Functional Safety Training",
+        "PMP (for plant project leads)"
+      ],
+      "higher_study_options": [
+        "MS Control Engineering / Mechatronics / Electrical Engineering (NUST, PIEAS, UET, GIKI)",
+        "DAAD Scholarships (Germany)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "Limited; mostly on-site industrial work, though occasional remote PLC/SCADA programming contracts exist.",
+      "salary_range_pkr": {
+        "entry": "PKR 60,000 - 120,000/month (approx., verify)",
+        "mid": "PKR 150,000 - 320,000/month (approx., verify)",
+        "senior": "PKR 340,000 - 750,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering and pass ECAT/NET or equivalent university admission tests.",
+        "Earn a PEC-accredited BE/BS in Electrical, Electronics, or Mechatronics Engineering.",
+        "Focus on control systems, power electronics, and industrial instrumentation courses.",
+        "Take hands-on training in PLC programming, SCADA/HMI, and VFD configuration.",
+        "Complete an industrial internship at a manufacturing or process plant.",
+        "Join as a Trainee Instrumentation/Automation Engineer and gain commissioning experience.",
+        "Specialize in DCS/SCADA engineering or plant automation management."
+      ],
+      "common_roman_urdu_keywords": [
+        "automation",
+        "plc",
+        "factory",
+        "control",
+        "machine chalana",
+        "plant",
+        "sensors",
+        "industrial"
+      ]
+    },
+    {
+      "id": "hvac-mep-engineer",
+      "name": "HVAC & MEP Design Engineer",
+      "field": "Mechanical Engineering",
+      "description": "Designs heating, ventilation, air conditioning, plumbing, and fire-protection systems for commercial buildings, hospitals, and industrial facilities. Balances thermal comfort with energy efficiency.",
+      "required_skills": [
+        "Thermodynamics & Heat Transfer",
+        "HVAC Load Calculation (HAP / Trace)",
+        "AutoCAD & Revit MEP",
+        "ASHRAE & NFPA Standards",
+        "Duct & Pipe Sizing",
+        "BOQ Preparation & Cost Estimation",
+        "Site Inspection & Supervision",
+        "Team & Contractor Coordination"
+      ],
+      "interests": [
+        "design",
+        "buildings",
+        "cooling systems",
+        "energy efficiency",
+        "engineering drawings",
+        "problem solving"
+      ],
+      "personality_traits": [
+        "Precise",
+        "Practical",
+        "Organized",
+        "Collaborative",
+        "Quality-driven"
+      ],
+      "pakistan_scope": "Steady demand in MEP consultancy firms, commercial high-rises, hospitals, shopping malls, and textile air-conditioning projects in major cities.",
+      "abroad_scope": "Very high demand in UAE, Saudi Arabia, Qatar, and Oman for Gulf construction megaprojects, as well as North America and the UK.",
+      "certifications_and_exams": [
+        "PEC Registration (Registered / Professional Engineer)",
+        "ASHRAE Certifications (e.g., BEMP / HFDP - verify eligibility)",
+        "LEED Green Associate",
+        "Autodesk Revit MEP / AutoCAD Certification",
+        "PMP (for MEP project management)"
+      ],
+      "higher_study_options": [
+        "MS Mechanical / Thermal / Energy Systems Engineering (NUST, UET, GIKI, NED)",
+        "DAAD Scholarships (Germany)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "Good remote freelance opportunities in Revit MEP modeling, AutoCAD drafting, and HVAC heat-load calculations on Upwork.",
+      "salary_range_pkr": {
+        "entry": "PKR 55,000 - 105,000/month (approx., verify)",
+        "mid": "PKR 130,000 - 280,000/month (approx., verify)",
+        "senior": "PKR 300,000 - 650,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering and qualify in ECAT/NET/university engineering tests.",
+        "Earn a PEC-accredited 4-year BE/BS in Mechanical Engineering.",
+        "Register with PEC and master thermodynamics, fluid mechanics, and HVAC basics.",
+        "Learn AutoCAD, Revit MEP, and Carrier HAP load-calculation software.",
+        "Intern at an MEP consulting firm or HVAC contracting company.",
+        "Work as a Junior HVAC Design or Site Engineer to learn ASHRAE/NFPA codes.",
+        "Grow into Lead MEP Engineer or pursue Gulf/international MEP roles."
+      ],
+      "common_roman_urdu_keywords": [
+        "ac",
+        "hvac",
+        "cooling",
+        "building design",
+        "mechanical",
+        "autocad",
+        "mep",
+        "pipe"
+      ]
+    },
+    {
+      "id": "manufacturing-production-engineer",
+      "name": "Manufacturing & Production Engineer",
+      "field": "Mechanical Engineering",
+      "description": "Plans, optimizes, and oversees factory manufacturing lines, CAD/CAM tooling, and quality control processes. Focuses on reducing waste, cutting costs, and improving product quality.",
+      "required_skills": [
+        "CAD/CAM (SolidWorks, Creo, AutoCAD)",
+        "CNC Machining & Manufacturing Processes",
+        "Lean Manufacturing & Six Sigma",
+        "Quality Control & Root Cause Analysis",
+        "Production Planning & Scheduling",
+        "Materials Science & Metallurgy Basics",
+        "Safety & ISO 9001 Standards",
+        "Shop-Floor Leadership"
+      ],
+      "interests": [
+        "factories",
+        "machines",
+        "making products",
+        "optimization",
+        "design",
+        "management"
+      ],
+      "personality_traits": [
+        "Organized",
+        "Decisive",
+        "Hands-on",
+        "Efficiency-minded",
+        "Resilient"
+      ],
+      "pakistan_scope": "Strong hiring in automotive vendors, FMCG factories, textiles, pharmaceuticals, surgical/sports goods (Sialkot), and heavy engineering complexes.",
+      "abroad_scope": "Wide opportunities in Germany, US, Canada, UK, and GCC industrial zones in automotive, aerospace, and advanced manufacturing.",
+      "certifications_and_exams": [
+        "PEC Registration (for Mechanical/Industrial Engineering graduates)",
+        "Lean Six Sigma Green / Black Belt",
+        "CSWA / CSWP (SolidWorks Certification)",
+        "ISO 9001 Lead Auditor",
+        "NEBOSH Health & Safety"
+      ],
+      "higher_study_options": [
+        "MS Manufacturing / Industrial / Mechanical Engineering (NUST, UET, GIKI, NED)",
+        "DAAD Scholarships (Germany)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "CAD/3D product modeling (SolidWorks/Fusion 360) has strong freelance demand; production floor management itself is on-site.",
+      "salary_range_pkr": {
+        "entry": "PKR 55,000 - 115,000/month (approx., verify)",
+        "mid": "PKR 130,000 - 300,000/month (approx., verify)",
+        "senior": "PKR 320,000 - 700,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering and pass engineering admission tests.",
+        "Earn a PEC-accredited BE/BS in Mechanical, Industrial, or Manufacturing Engineering.",
+        "Learn 3D CAD software (SolidWorks/AutoCAD) and manufacturing processes.",
+        "Complete a summer internship on a factory production or quality floor.",
+        "Learn Lean Six Sigma principles and obtain PEC Registered Engineer status.",
+        "Join an MTO or Trainee Production Engineer program in FMCG, auto, or textile.",
+        "Advance to Production Manager, Operations Head, or Plant Manager."
+      ],
+      "common_roman_urdu_keywords": [
+        "factory",
+        "production",
+        "manufacturing",
+        "machine",
+        "saman banana",
+        "cad",
+        "solidworks",
+        "mechanical"
+      ]
+    },
+    {
+      "id": "maintenance-reliability-engineer",
+      "name": "Maintenance & Reliability Engineer",
+      "field": "Mechanical Engineering",
+      "description": "Keeps industrial turbines, boilers, pumps, compressors, and plant machinery running smoothly without unplanned breakdowns. Uses preventive and predictive maintenance strategies to maximize uptime.",
+      "required_skills": [
+        "Rotating Equipment (Pumps, Turbines, Compressors)",
+        "Preventive & Predictive Maintenance (Vibration/Thermography)",
+        "Root Cause Failure Analysis (RCFA)",
+        "CMMS Software (SAP PM / Maximo)",
+        "Boilers, Piping & Pressure Vessels (ASME)",
+        "Shutdown & Turnaround Planning",
+        "HSE & Permit-to-Work Systems",
+        "Technical Team Supervision"
+      ],
+      "interests": [
+        "heavy machinery",
+        "troubleshooting",
+        "oil and gas",
+        "power plants",
+        "fieldwork",
+        "reliability"
+      ],
+      "personality_traits": [
+        "Calm in emergencies",
+        "Practical",
+        "Observant",
+        "Disciplined",
+        "Hands-on"
+      ],
+      "pakistan_scope": "Major employer demand in fertilizer (Engro, Fauji), cement, oil & gas (OGDCL, PPL, PARCO, Attock), power plants, and large process industries.",
+      "abroad_scope": "Highly sought after in Saudi Arabia (Aramco contractors), UAE (ADNOC ecosystem), Qatar, Oman, and global energy companies.",
+      "certifications_and_exams": [
+        "PEC Registration (Registered / Professional Engineer)",
+        "CMRP (Certified Maintenance & Reliability Professional)",
+        "ISO 18436 Vibration Analysis (Cat I/II)",
+        "API 510 / 570 / 653 Inspector (for oil & gas - verify prerequisites)",
+        "NEBOSH IGC"
+      ],
+      "higher_study_options": [
+        "MS Mechanical / Asset Integrity / Energy Engineering (NUST, UET, PIEAS, NED)",
+        "Chevening Scholarship (UK)",
+        "Fulbright Scholarship (USA)",
+        "DAAD Scholarships (Germany)",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "Limited; this is primarily an on-site plant and industrial engineering career.",
+      "salary_range_pkr": {
+        "entry": "PKR 60,000 - 140,000/month (approx., verify)",
+        "mid": "PKR 160,000 - 380,000/month (approx., verify)",
+        "senior": "PKR 400,000 - 900,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering and gain admission to BE/BS Mechanical Engineering.",
+        "Build strong fundamentals in machine design, thermodynamics, and fluid machinery.",
+        "Register with PEC and complete a plant internship in energy, cement, or fertilizer.",
+        "Apply for Graduate Trainee Engineer (GTE) programs at major process industries.",
+        "Gain hands-on turnaround, condition-monitoring, and SAP PM experience.",
+        "Earn reliability or inspection credentials such as CMRP or Vibration Cat I/II.",
+        "Progress into Lead Reliability Engineer or Plant Maintenance Manager."
+      ],
+      "common_roman_urdu_keywords": [
+        "plant",
+        "oil and gas",
+        "boiler",
+        "machine repair",
+        "maintenance",
+        "power plant",
+        "mechanical",
+        "turbine"
+      ]
+    },
+    {
+      "id": "automotive-mechatronics-engineer",
+      "name": "Automotive & Mechatronics Engineer",
+      "field": "Mechanical Engineering",
+      "description": "Designs and tests vehicle systems, engines, electric powertrains, and robotic/mechatronic assemblies. Integrates mechanical design with electronics and software control.",
+      "required_skills": [
+        "3D CAD & FEA (SolidWorks, ANSYS)",
+        "Automotive Systems & Powertrains",
+        "Mechatronics & Actuator Control",
+        "MATLAB / Simulink",
+        "Vehicle Diagnostics & Testing",
+        "Thermodynamics & Dynamics",
+        "Prototyping & Fabrication",
+        "Cross-Disciplinary Collaboration"
+      ],
+      "interests": [
+        "cars",
+        "electric vehicles",
+        "robotics",
+        "mechanics",
+        "design",
+        "innovation"
+      ],
+      "personality_traits": [
+        "Inventive",
+        "Curious",
+        "Hands-on",
+        "Analytical",
+        "Team-oriented"
+      ],
+      "pakistan_scope": "Opportunities in local auto OEMs and assemblers (Toyota IMC, Honda Atlas, Pak Suzuki, Hyundai, Changan, EV startups) and auto-parts vendors.",
+      "abroad_scope": "Very strong in Germany, Japan, US, UK, and South Korea, especially with the global transition to Electric Vehicles (EVs) and autonomous systems.",
+      "certifications_and_exams": [
+        "PEC Registration (Mechanical / Automotive / Mechatronics)",
+        "SolidWorks CSWA / CSWP",
+        "ANSYS Simulation Training",
+        "EV Battery & Powertrain Specialization Courses",
+        "Lean Six Sigma Yellow/Green Belt"
+      ],
+      "higher_study_options": [
+        "MS Automotive / Mechatronics / Robotics Engineering (NUST, UET, GIKI, Air University)",
+        "DAAD Scholarships (Germany - top destination for automotive)",
+        "MEXT Scholarship (Japan - verify current eligibility)",
+        "Fulbright Scholarship (USA)",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "Moderate demand for 3D CAD design, FEA simulation, and mechanical product prototyping on Upwork.",
+      "salary_range_pkr": {
+        "entry": "PKR 55,000 - 115,000/month (approx., verify)",
+        "mid": "PKR 140,000 - 300,000/month (approx., verify)",
+        "senior": "PKR 320,000 - 700,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering and pass university entry tests (ECAT/NET/GIKI).",
+        "Enroll in a PEC-accredited BE/BS in Mechanical, Automotive, or Mechatronics Engineering.",
+        "Participate in student competitions like Formula Student or robotics challenges.",
+        "Learn CAD (SolidWorks), FEA (ANSYS), and MATLAB/Simulink modeling.",
+        "Complete an internship at an automotive OEM, vendor, or robotics lab.",
+        "Join as a Graduate Engineer in R&D, quality, or vehicle assembly operations.",
+        "Specialize further in EV systems, CAD/CAE simulation, or MS abroad."
+      ],
+      "common_roman_urdu_keywords": [
+        "gadi",
+        "car",
+        "engine",
+        "automotive",
+        "ev",
+        "electric car",
+        "robot",
+        "mechatronics",
+        "design"
+      ]
+    },
+    {
+      "id": "structural-engineer",
+      "name": "Structural Engineer",
+      "field": "Civil Engineering",
+      "description": "Analyzes and designs safe, earthquake-resistant frameworks for buildings, bridges, towers, and industrial structures. Ensures structures can withstand gravity, wind, and seismic loads.",
+      "required_skills": [
+        "Structural Analysis & Concrete/Steel Design",
+        "ETABS, SAP2000 & SAFE",
+        "AutoCAD & Structural Detailing",
+        "Building Codes (ACI, AISC, UBC / BCP Seismic Code)",
+        "Reinforced Concrete & Steel Behavior",
+        "Foundation Interface Knowledge",
+        "Technical Drawing Review",
+        "Attention to Safety & Accuracy"
+      ],
+      "interests": [
+        "buildings",
+        "bridges",
+        "design",
+        "math",
+        "physics",
+        "problem solving"
+      ],
+      "personality_traits": [
+        "Meticulous",
+        "Responsible",
+        "Analytical",
+        "Safety-first",
+        "Patient"
+      ],
+      "pakistan_scope": "Good demand in structural consultancies (NESPAK, private design firms), high-rise developers, and infrastructure projects across Islamabad, Lahore, and Karachi.",
+      "abroad_scope": "Strong demand in the Middle East (UAE, Saudi Arabia, Qatar), UK, Canada, and Australia for licensed structural designers and BIM specialists.",
+      "certifications_and_exams": [
+        "PEC Registration (Registered / Professional Engineer - key for signing designs, verify)",
+        "CSI ETABS / SAP2000 & Revit Structure Training",
+        "PMP (optional for design management)",
+        "Chartered Engineer (CEng / PE abroad - verify country rules)",
+        "University tests & GAT Subject (for MS/PhD)"
+      ],
+      "higher_study_options": [
+        "MS Structural Engineering (NUST, UET Lahore, NED, UET Peshawar, GIKI)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "DAAD Scholarships (Germany)",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "Good remote opportunities for ETABS/SAP2000 modeling, structural drafting, and Revit BIM work on Upwork and Fiverr.",
+      "salary_range_pkr": {
+        "entry": "PKR 50,000 - 100,000/month (approx., verify)",
+        "mid": "PKR 130,000 - 280,000/month (approx., verify)",
+        "senior": "PKR 300,000 - 700,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering and pass ECAT, NET, or NED admission tests.",
+        "Complete a PEC-accredited 4-year BE/BS in Civil Engineering.",
+        "Build strong mastery of Mechanics of Materials, Structural Analysis, and RC/Steel design.",
+        "Learn ETABS, SAP2000, SAFE, and AutoCAD/Revit Structure.",
+        "Intern at a structural design consultancy and register with PEC.",
+        "Start as a Junior Structural Design Engineer working under senior PE supervision.",
+        "Consider an MS in Structural Engineering for complex high-rise or bridge roles."
+      ],
+      "common_roman_urdu_keywords": [
+        "building",
+        "naksha",
+        "structure",
+        "pul",
+        "civil",
+        "sariya",
+        "concrete",
+        "design",
+        "zalzala"
+      ]
+    },
+    {
+      "id": "construction-project-engineer",
+      "name": "Construction & Project Engineer",
+      "field": "Civil Engineering",
+      "description": "Manages on-site construction execution, labor, materials, schedules, and budgets for residential, commercial, and infrastructure developments. Turns engineering blueprints into finished physical projects.",
+      "required_skills": [
+        "Project Scheduling (Primavera P6 / MS Project)",
+        "Quantity Surveying & BOQ Estimation",
+        "Site Execution & Quality Control",
+        "Contract Management (PEC / FIDIC)",
+        "AutoCAD & Reading Construction Drawings",
+        "Cost Control & Billing (IPC)",
+        "Site Health & Safety (HSE)",
+        "Leadership & Contractor Negotiation"
+      ],
+      "interests": [
+        "construction",
+        "management",
+        "fieldwork",
+        "people",
+        "buildings",
+        "planning"
+      ],
+      "personality_traits": [
+        "Decisive",
+        "Extroverted",
+        "Resilient",
+        "Organized",
+        "Practical"
+      ],
+      "pakistan_scope": "Highest volume of civil engineering jobs in Pakistan across housing societies, CPEC/public works, commercial towers, and construction contractors.",
+      "abroad_scope": "Very high demand in Saudi Arabia (Vision 2030 projects), UAE, Qatar, UK, and Australia for site, planning, and project engineers.",
+      "certifications_and_exams": [
+        "PEC Registration (Registered / Professional Engineer)",
+        "Project Management Professional (PMP)",
+        "Primavera P6 Planning & Scheduling",
+        "NEBOSH IGC (Construction Safety)",
+        "FIDIC Contracts Training"
+      ],
+      "higher_study_options": [
+        "MS Construction Engineering & Management (NUST, UET, NED)",
+        "MBA / MS Project Management",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "Quantity takeoff, BOQ estimation, and Primavera P6 scheduling have growing remote freelance demand.",
+      "salary_range_pkr": {
+        "entry": "PKR 50,000 - 95,000/month (approx., verify)",
+        "mid": "PKR 130,000 - 300,000/month (approx., verify)",
+        "senior": "PKR 320,000 - 750,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering and earn admission to BE/BS Civil Engineering.",
+        "Focus on Construction Management, Quantity Surveying, and Concrete Technology.",
+        "Learn AutoCAD, Excel estimation, and Primavera P6 or MS Project.",
+        "Do a field internship on an active building or infrastructure site.",
+        "Register with PEC and start as a Site Engineer or Planning/QS Engineer.",
+        "Gain experience with billing, contracts, and contractor coordination.",
+        "Earn PMP certification or an MS in Construction Management to reach Project Manager."
+      ],
+      "common_roman_urdu_keywords": [
+        "construction",
+        "site",
+        "ghar banana",
+        "thekedar",
+        "civil",
+        "building",
+        "project",
+        "society",
+        "cement"
+      ]
+    },
+    {
+      "id": "transportation-highway-engineer",
+      "name": "Transportation & Highway Engineer",
+      "field": "Civil Engineering",
+      "description": "Plans, designs, and upgrades roads, motorways, urban transit systems, and traffic networks. Focuses on safe, smooth, and sustainable movement of people and goods.",
+      "required_skills": [
+        "Geometric & Pavement Design",
+        "AutoCAD Civil 3D",
+        "Traffic Modeling & Simulation (VISSIM / SIDRA)",
+        "Surveying & GIS Mapping",
+        "Asphalt & Highway Materials Testing",
+        "AASHTO & NHA Design Standards",
+        "Drainage & Culvert Design",
+        "Technical Reporting"
+      ],
+      "interests": [
+        "roads",
+        "highways",
+        "maps",
+        "urban planning",
+        "traffic",
+        "infrastructure"
+      ],
+      "personality_traits": [
+        "Systematic",
+        "Analytical",
+        "Detail-oriented",
+        "Patient",
+        "Public-service minded"
+      ],
+      "pakistan_scope": "Steady opportunities with NHA, FWO, C&W departments, NESPAK, metro/BRT authorities, and highway consultancies and contractors.",
+      "abroad_scope": "Strong demand in Gulf countries, UK, Canada, and Australia for Civil 3D highway designers and transport planners.",
+      "certifications_and_exams": [
+        "PEC Registration (Registered / Professional Engineer)",
+        "Autodesk Civil 3D Certification",
+        "GIS (ArcGIS / QGIS) Training",
+        "PMP (for infrastructure project delivery)",
+        "Public Service Commission / NHA recruitment tests (verify)"
+      ],
+      "higher_study_options": [
+        "MS Transportation Engineering (NUST, UET Lahore, NED)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "DAAD Scholarships (Germany)",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "Moderate remote freelance work for Civil 3D road alignment, grading, and GIS mapping.",
+      "salary_range_pkr": {
+        "entry": "PKR 50,000 - 95,000/month (approx., verify)",
+        "mid": "PKR 125,000 - 270,000/month (approx., verify)",
+        "senior": "PKR 280,000 - 600,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering and pass university civil engineering entry tests.",
+        "Complete a PEC-accredited BE/BS in Civil Engineering.",
+        "Master Surveying, Transportation Engineering, and Highway Materials courses.",
+        "Learn AutoCAD Civil 3D and basic GIS mapping tools.",
+        "Intern with a highway consultancy, NHA project, or municipal transport authority.",
+        "Join as a Junior Highway/Traffic Engineer and obtain PEC registration.",
+        "Pursue an MS in Transportation Engineering for senior design or policy roles."
+      ],
+      "common_roman_urdu_keywords": [
+        "sadak",
+        "road",
+        "motorway",
+        "highway",
+        "traffic",
+        "metro",
+        "civil",
+        "survey"
+      ]
+    },
+    {
+      "id": "water-geotechnical-engineer",
+      "name": "Water Resources & Geotechnical Engineer",
+      "field": "Civil Engineering",
+      "description": "Solves challenges related to dams, irrigation canals, flood control, groundwater, and soil/foundation stability. Protects infrastructure and communities against floods, water scarcity, and ground failure.",
+      "required_skills": [
+        "Hydrology & Hydraulic Modeling (HEC-RAS, HEC-HMS)",
+        "Soil Mechanics & Foundation Engineering",
+        "Slope Stability & GeoStudio / PLAXIS",
+        "Irrigation & Drainage Design",
+        "GIS & Remote Sensing",
+        "Geotechnical Lab & Field Testing (SPT/CPT)",
+        "Environmental & Climate Risk Assessment",
+        "Research & Report Writing"
+      ],
+      "interests": [
+        "water",
+        "dams",
+        "environment",
+        "soil",
+        "climate",
+        "research"
+      ],
+      "personality_traits": [
+        "Investigative",
+        "Analytical",
+        "Patient",
+        "Environmentally conscious",
+        "Thorough"
+      ],
+      "pakistan_scope": "Vital need in WAPDA (dams/hydropower), Provincial Irrigation Departments, NESPAK, geotechnical testing firms, and climate-resilience NGOs/projects.",
+      "abroad_scope": "Strong demand in Canada, Australia, Netherlands, UK, and Middle East due to global climate adaptation, flood risk, and large infrastructure foundations.",
+      "certifications_and_exams": [
+        "PEC Registration (Registered / Professional Engineer)",
+        "HEC-RAS / ArcGIS Professional Training",
+        "PPSC / FPSC / SPSC / KPPSC Engineering Exams (verify)",
+        "NEBOSH / Environmental Management Basics",
+        "GRE / IELTS (for international MS/PhD)"
+      ],
+      "higher_study_options": [
+        "MS Water Resources / Geotechnical Engineering (UET, NUST, NED, MUET)",
+        "Erasmus Mundus / IHE Delft Water Scholarships (Netherlands - verify)",
+        "Fulbright Scholarship (USA)",
+        "DAAD Scholarships (Germany)",
+        "Commonwealth / Chevening Scholarships (UK)"
+      ],
+      "freelancing_options": "Niche remote consulting for HEC-RAS flood modeling, GIS watershed mapping, and geotechnical report review.",
+      "salary_range_pkr": {
+        "entry": "PKR 50,000 - 95,000/month (approx., verify)",
+        "mid": "PKR 125,000 - 270,000/month (approx., verify)",
+        "senior": "PKR 280,000 - 650,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Engineering and pass ECAT/NET/university engineering tests.",
+        "Complete a PEC-accredited BE/BS in Civil Engineering.",
+        "Focus on Fluid Mechanics, Hydrology, Irrigation, and Geotechnical Engineering.",
+        "Learn modeling and GIS tools (HEC-RAS, ArcGIS/QGIS, GeoStudio).",
+        "Intern with WAPDA, a geotechnical lab, or a water-sector consultancy.",
+        "Register with PEC and start in dam/irrigation design or soil investigation.",
+        "Consider an MS in Water Resources or Geotechnical Engineering for specialist roles."
+      ],
+      "common_roman_urdu_keywords": [
+        "pani",
+        "dam",
+        "nahar",
+        "sailab",
+        "flood",
+        "mitti",
+        "soil",
+        "foundation",
+        "civil"
+      ]
+    },
+    {
+      "id": "digital-marketing-strategist",
+      "name": "Digital Marketing & Brand Strategist",
+      "field": "Business & Management",
+      "description": "Grows brands and product sales using social media, search engines, paid ads, content strategy, and customer analytics. Connects companies with audiences across digital channels.",
+      "required_skills": [
+        "SEO & Content Marketing",
+        "Meta Ads & Google Ads Management",
+        "Google Analytics & Performance Tracking",
+        "Brand Positioning & Copywriting",
+        "Social Media Strategy",
+        "A/B Testing & Conversion Optimization",
+        "Market & Consumer Research",
+        "Presentation & Client Communication"
+      ],
+      "interests": [
+        "marketing",
+        "social media",
+        "creativity",
+        "people",
+        "branding",
+        "business"
+      ],
+      "personality_traits": [
+        "Creative",
+        "Persuasive",
+        "Trend-aware",
+        "Data-friendly",
+        "Adaptable"
+      ],
+      "pakistan_scope": "High demand across e-commerce brands, digital agencies, startups, FMCG companies, and real estate firms in Karachi, Lahore, and Islamabad.",
+      "abroad_scope": "Very accessible globally via remote marketing agencies, Gulf e-commerce firms, and UK/North America digital teams.",
+      "certifications_and_exams": [
+        "Google Ads & Google Analytics Certifications (Free/Official)",
+        "Meta Certified Digital Marketing Associate",
+        "HubSpot Content & Inbound Marketing Certifications",
+        "University Business Entry Tests (IBA, LUMS, NBS, CBM - verify)"
+      ],
+      "higher_study_options": [
+        "MBA / MS Marketing (IBA Karachi, LUMS, NUST NBS, IoBM, LSE)",
+        "Chevening Scholarship (UK)",
+        "Fulbright Scholarship (USA)",
+        "Erasmus / European Business School Master's"
+      ],
+      "freelancing_options": "Excellent freelancing potential on Upwork, Fiverr, and LinkedIn managing ads, SEO, and social media growth for international brands.",
+      "salary_range_pkr": {
+        "entry": "PKR 55,000 - 110,000/month (approx., verify)",
+        "mid": "PKR 140,000 - 320,000/month (approx., verify)",
+        "senior": "PKR 350,000 - 800,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate (ICom, FSc, FA, or A-Levels) and apply for BBA or BS Marketing.",
+        "Learn core marketing principles, consumer psychology, and copywriting.",
+        "Earn free official certifications in Google Analytics, Google Ads, and Meta Ads.",
+        "Run real campaigns for a university society, small local business, or personal page.",
+        "Complete an internship at a digital marketing agency or e-commerce brand.",
+        "Build a portfolio showing measurable campaign ROI and growth metrics.",
+        "Advance to Performance Marketing Lead, Brand Manager, or Growth Strategist."
+      ],
+      "common_roman_urdu_keywords": [
+        "marketing",
+        "social media",
+        "ads",
+        "brand",
+        "business",
+        "online bechna",
+        "ecommerce",
+        "promotion",
+        "seo"
+      ]
+    },
+    {
+      "id": "supply-chain-manager",
+      "name": "Supply Chain & Operations Manager",
+      "field": "Business & Management",
+      "description": "Coordinates procurement, inventory, warehousing, logistics, and manufacturing workflows so products reach customers on time and at low cost. Keeps business operations running efficiently end-to-end.",
+      "required_skills": [
+        "Procurement & Vendor Negotiation",
+        "Inventory & Demand Forecasting",
+        "Logistics & Import/Export Compliance",
+        "Excel & ERP Systems (SAP / Oracle)",
+        "Operations & Lean Process Improvement",
+        "Data Analysis & KPI Reporting",
+        "Cost Reduction & Budgeting",
+        "Stakeholder Coordination"
+      ],
+      "interests": [
+        "operations",
+        "logistics",
+        "planning",
+        "business",
+        "negotiation",
+        "problem solving"
+      ],
+      "personality_traits": [
+        "Organized",
+        "Decisive",
+        "Analytical",
+        "Negotiator",
+        "Calm under deadlines"
+      ],
+      "pakistan_scope": "Strong demand in FMCG (Unilever, Nestle, P&G, PepsiCo), textile exporters, pharmaceuticals, Daraz/e-commerce logistics, and retail chains.",
+      "abroad_scope": "High demand in UAE/GCC (major logistics hubs), UK, Canada, Germany, and US in global supply chain and procurement roles.",
+      "certifications_and_exams": [
+        "APICS / ASCM CSCP or CPIM (Supply Chain Certifications)",
+        "CIPS (Procurement & Supply)",
+        "Lean Six Sigma Green Belt",
+        "SAP S/4HANA Materials Management Training",
+        "PMP (helpful for operations transformation)"
+      ],
+      "higher_study_options": [
+        "MS / MBA in Supply Chain Management (IBA, LUMS, IoBM, NUST, FAST)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "DAAD / European Logistics Master's",
+        "HEC Scholarships (verify)"
+      ],
+      "freelancing_options": "Limited for physical operations, though e-commerce sourcing, supplier research, and Excel inventory automation have freelance demand.",
+      "salary_range_pkr": {
+        "entry": "PKR 60,000 - 130,000/month (approx., verify)",
+        "mid": "PKR 160,000 - 380,000/month (approx., verify)",
+        "senior": "PKR 400,000 - 950,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and pursue a BBA, BS Supply Chain, or Engineering degree.",
+        "Develop strong Excel, data analysis, and business communication skills.",
+        "Study procurement, inventory models, and logistics fundamentals.",
+        "Complete an internship in procurement, warehousing, or operations at an FMCG or textile firm.",
+        "Apply for Management Trainee Officer (MTO) or Supply Chain Analyst programs.",
+        "Learn ERP tools (SAP/Oracle) and pursue APICS CSCP or CIPS certification.",
+        "Advance to Procurement Manager, Logistics Lead, or Head of Supply Chain."
+      ],
+      "common_roman_urdu_keywords": [
+        "supply chain",
+        "logistics",
+        "import export",
+        "procurement",
+        "maal mangwana",
+        "warehouse",
+        "operations",
+        "business"
+      ]
+    },
+    {
+      "id": "hr-talent-manager",
+      "name": "Human Resources (HR) & Talent Manager",
+      "field": "Business & Management",
+      "description": "Manages hiring, employee onboarding, training, performance appraisals, compensation, and workplace culture. Helps organizations attract great talent and support employee growth.",
+      "required_skills": [
+        "Talent Acquisition & Interviewing",
+        "Employee Relations & Conflict Resolution",
+        "Performance Management & KPIs",
+        "Payroll, Compensation & Benefits",
+        "Pakistani Labor Laws & HR Compliance",
+        "Learning & Organizational Development",
+        "HRIS & Excel Analytics",
+        "Empathy & Clear Communication"
+      ],
+      "interests": [
+        "people",
+        "communication",
+        "hiring",
+        "psychology",
+        "leadership",
+        "company culture"
+      ],
+      "personality_traits": [
+        "Empathetic",
+        "Ethical",
+        "Articulate",
+        "Fair-minded",
+        "Organized"
+      ],
+      "pakistan_scope": "Steady demand across IT/software houses (tech recruiters), banks, telecoms, FMCG multinationals, textile groups, and NGOs.",
+      "abroad_scope": "Strong demand in UAE, Saudi Arabia, UK, and Canada for HR Business Partners, Talent Acquisition Leads, and People Operations specialists.",
+      "certifications_and_exams": [
+        "SHRM-CP / SHRM-SCP",
+        "HRCI aPHR / PHR",
+        "CIPD (popular for UK & Gulf HR markets)",
+        "LinkedIn / Technical Recruiting Certifications"
+      ],
+      "higher_study_options": [
+        "MBA / MS Human Resource Management (IBA, LUMS, NUST, SZABIST, LSE)",
+        "Chevening Scholarship (UK)",
+        "Fulbright Scholarship (USA)",
+        "Australian / Canadian Master's in HRM"
+      ],
+      "freelancing_options": "Growing remote opportunities in international technical recruiting, resume/LinkedIn consulting, and freelance HR policy drafting.",
+      "salary_range_pkr": {
+        "entry": "PKR 55,000 - 110,000/month (approx., verify)",
+        "mid": "PKR 140,000 - 320,000/month (approx., verify)",
+        "senior": "PKR 350,000 - 800,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and enroll in BBA (HR), BS Management, or Organizational Psychology.",
+        "Build strong communication, interviewing, and Excel reporting skills.",
+        "Lead recruitment or people operations in university clubs and societies.",
+        "Complete an HR internship at a software house, bank, or multinational.",
+        "Start as an HR Officer or Talent Acquisition Specialist and learn local labor compliance.",
+        "Earn an internationally recognized HR credential (SHRM-CP or CIPD).",
+        "Progress to HR Business Partner (HRBP) or Head of People."
+      ],
+      "common_roman_urdu_keywords": [
+        "hr",
+        "human resources",
+        "hiring",
+        "interview lena",
+        "company culture",
+        "staff",
+        "jobs",
+        "people management"
+      ]
+    },
+    {
+      "id": "business-product-analyst",
+      "name": "Business Analyst & Product Manager",
+      "field": "Business & Management",
+      "description": "Bridges business goals, customer needs, and technology teams by defining product requirements, analyzing metrics, and prioritizing features. Guides digital products from idea to successful launch.",
+      "required_skills": [
+        "Requirement Gathering & User Stories",
+        "Product Roadmapping & Prioritization",
+        "SQL, Excel & Data Analytics",
+        "Agile / Scrum Frameworks",
+        "Wireframing & UX Awareness (Figma)",
+        "Market & Competitor Analysis",
+        "Financial & ROI Modeling",
+        "Cross-Functional Leadership"
+      ],
+      "interests": [
+        "strategy",
+        "technology",
+        "problem solving",
+        "business",
+        "design",
+        "leadership"
+      ],
+      "personality_traits": [
+        "Strategic",
+        "Communicative",
+        "Analytical",
+        "Customer-focused",
+        "Collaborative"
+      ],
+      "pakistan_scope": "Strong demand in software houses, fintechs (SadaPay/NayaPay/Easypaisa ecosystem), banks, telecoms, and export-oriented IT firms.",
+      "abroad_scope": "High demand in Europe, North America, UK, Singapore, and UAE for Product Managers and Business Analysts in tech and consulting.",
+      "certifications_and_exams": [
+        "Certified Scrum Product Owner (CSPO) / PSM",
+        "IIBA ECBA / CBAP (Business Analysis)",
+        "PMI-PBA / PMP",
+        "Google Project Management Certificate",
+        "GMAT / GRE (for top global MBAs)"
+      ],
+      "higher_study_options": [
+        "MBA / MS Business Analytics (LUMS, IBA, NUST, LSE)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "DAAD / European MBA & Management Programs"
+      ],
+      "freelancing_options": "Good remote opportunities in product discovery, business requirement documentation (BRD/PRD), and Agile consulting on Upwork.",
+      "salary_range_pkr": {
+        "entry": "PKR 75,000 - 150,000/month (approx., verify)",
+        "mid": "PKR 200,000 - 450,000/month (approx., verify)",
+        "senior": "PKR 450,000 - 1,000,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and pursue BBA, BS Business Analytics, or BS CS/SE.",
+        "Learn business problem solving, SQL, Excel, and basic UX wireframing (Figma).",
+        "Understand Agile/Scrum workflows and how software teams ship products.",
+        "Complete an internship as a Business Analyst, Product Intern, or Project Coordinator.",
+        "Write sample Product Requirement Documents (PRDs) and case studies for your portfolio.",
+        "Start as an Associate Product Manager or Junior Business Analyst.",
+        "Earn CSPO or ECBA certification and grow into Senior PM or Product Lead."
+      ],
+      "common_roman_urdu_keywords": [
+        "business analyst",
+        "product manager",
+        "karobar",
+        "strategy",
+        "planning",
+        "software business",
+        "client dealing",
+        "management"
+      ]
+    },
+    {
+      "id": "chartered-accountant-acca",
+      "name": "Chartered Accountant (CA / ACCA)",
+      "field": "Accounting & Finance",
+      "description": "Manages corporate financial reporting, statutory audits, taxation, and strategic financial governance. Serves as a trusted financial advisor to corporations, banks, and regulators.",
+      "required_skills": [
+        "Financial Accounting & IFRS Standards",
+        "Auditing & Assurance",
+        "Pakistani Corporate & Tax Law",
+        "Cost & Management Accounting",
+        "Financial Modeling & Excel",
+        "Risk Management & Internal Controls",
+        "Ethics & Regulatory Compliance",
+        "Executive Reporting & Presentation"
+      ],
+      "interests": [
+        "accounting",
+        "numbers",
+        "finance",
+        "audit",
+        "business",
+        "rules"
+      ],
+      "personality_traits": [
+        "Ethical",
+        "Disciplined",
+        "Detail-oriented",
+        "Persistent",
+        "Analytical"
+      ],
+      "pakistan_scope": "Prestigious and high-demand profession across Big 4 audit firms (PwC, EY, Deloitte, KPMG affiliates), multinationals, banks, and listed companies.",
+      "abroad_scope": "Strong global mobility, especially for ACCA and ICAP CA members (via reciprocal agreements - verify country rules) in the UK, UAE, Saudi Arabia, Canada, and Australia.",
+      "certifications_and_exams": [
+        "ICAP Chartered Accountancy (PRC, CAF, CFAP, MSA - verify latest syllabus)",
+        "ACCA (Association of Chartered Certified Accountants)",
+        "ICMA Pakistan (Cost & Management Accountant)",
+        "PIPFA (Public Finance Accountant)"
+      ],
+      "higher_study_options": [
+        "BS Accounting & Finance (LUMS, IBA, NUST, CBM) before or alongside CA/ACCA",
+        "Oxford Brookes BSc Applied Accounting / University of London MSc (with ACCA - verify)",
+        "MBA / MSc Finance (Chevening, Fulbright)"
+      ],
+      "freelancing_options": "Good remote opportunities in international bookkeeping (QuickBooks, Xero), UK/US tax prep, and fractional CFO services.",
+      "salary_range_pkr": {
+        "entry": "PKR 35,000 - 110,000/month (trainee stipend lower during articles; qualified higher, verify)",
+        "mid": "PKR 220,000 - 500,000/month (approx., verify)",
+        "senior": "PKR 550,000 - 1,500,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate (ICom, FSc, or A-Levels) with strong quantitative skills.",
+        "Register with ICAP (CA) or ACCA, or enroll in a 4-year BS Accounting & Finance degree.",
+        "Pass foundation and intermediate professional accounting papers.",
+        "Complete 3 to 3.5 years of mandatory practical training (articles) at an approved audit firm or TO.",
+        "Pass final professional exams (CFAP/MSA for CA or Strategic Professional for ACCA).",
+        "Obtain full ICAP/ACCA membership and work in audit, tax, or corporate finance.",
+        "Progress toward Finance Manager, Financial Controller, or Chief Financial Officer (CFO)."
+      ],
+      "common_roman_urdu_keywords": [
+        "ca",
+        "acca",
+        "hisab kitab",
+        "accounting",
+        "audit",
+        "finance",
+        "bank",
+        "tax",
+        "commerce"
+      ]
+    },
+    {
+      "id": "financial-investment-analyst",
+      "name": "Financial & Investment Analyst",
+      "field": "Accounting & Finance",
+      "description": "Evaluates stocks, bonds, mutual funds, and corporate investments using financial models and market research. Helps banks, asset managers, and companies make data-driven capital decisions.",
+      "required_skills": [
+        "Financial Statement & Valuation Modeling (DCF)",
+        "Advanced Excel & Power BI",
+        "Corporate Finance & Capital Markets",
+        "Macroeconomics & PSX Equity Research",
+        "Python / SQL for Financial Data",
+        "Portfolio Risk & Return Analysis",
+        "Investment Memo Writing",
+        "Client & Stakeholder Presentation"
+      ],
+      "interests": [
+        "stock market",
+        "investing",
+        "economics",
+        "numbers",
+        "finance",
+        "strategy"
+      ],
+      "personality_traits": [
+        "Analytical",
+        "Quick-thinking",
+        "Curious",
+        "Objective",
+        "Resilient"
+      ],
+      "pakistan_scope": "Key roles in commercial and investment banks, asset management companies (AMCs), brokerage houses on the Pakistan Stock Exchange (PSX), and corporate strategy teams.",
+      "abroad_scope": "High demand in Dubai (DIFC), Riyadh, London, New York, and Singapore in equity research, private equity, and wealth management.",
+      "certifications_and_exams": [
+        "CFA (Chartered Financial Analyst - Levels I, II, III)",
+        "FRM (Financial Risk Manager)",
+        "IFMP (Institute of Financial Markets of Pakistan) Certifications (verify)",
+        "FMVA (Corporate Finance Institute)"
+      ],
+      "higher_study_options": [
+        "MS Finance / Quantitative Finance / Economics (IBA, LUMS, LSE, NUST)",
+        "Fulbright Scholarship (USA)",
+        "Chevening Scholarship (UK)",
+        "DAAD / European Master's in Finance"
+      ],
+      "freelancing_options": "Strong demand on Upwork for startup pitch-deck financial models, DCF valuation, and business forecasting.",
+      "salary_range_pkr": {
+        "entry": "PKR 70,000 - 150,000/month (approx., verify)",
+        "mid": "PKR 180,000 - 420,000/month (approx., verify)",
+        "senior": "PKR 450,000 - 1,100,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and enroll in BS Accounting & Finance, Economics, or BBA (Finance).",
+        "Master corporate finance, financial accounting, and advanced Excel modeling.",
+        "Follow Pakistan Stock Exchange (PSX), State Bank policies, and global markets.",
+        "Complete an internship at a commercial bank, brokerage house, or AMC.",
+        "Register for CFA Level I in your final year or right after graduation.",
+        "Start as a Junior Equity Research Analyst, Credit Analyst, or Financial Analyst.",
+        "Complete CFA charter or MBA/MS Finance to move into Portfolio Manager or Investment Banking roles."
+      ],
+      "common_roman_urdu_keywords": [
+        "stock market",
+        "shares",
+        "investment",
+        "finance",
+        "cfa",
+        "bank",
+        "paisa lagana",
+        "economy",
+        "analyst"
+      ]
+    },
+    {
+      "id": "audit-tax-consultant",
+      "name": "Audit & Tax Consultant",
+      "field": "Accounting & Finance",
+      "description": "Advises businesses and individuals on tax planning, FBR compliance, sales tax, and internal/external financial audits. Ensures financial records follow legal and regulatory rules.",
+      "required_skills": [
+        "Income Tax Ordinance & Sales Tax Laws (FBR)",
+        "External & Internal Audit Procedures",
+        "Financial Reporting & Ledger Reconciliation",
+        "ERP & Accounting Software (SAP, QuickBooks, Xero)",
+        "Regulatory Compliance & Documentation",
+        "Analytical Review & Sampling",
+        "Client Advisory & Negotiation",
+        "Attention to Legal Detail"
+      ],
+      "interests": [
+        "taxation",
+        "law and finance",
+        "auditing",
+        "numbers",
+        "compliance",
+        "advising"
+      ],
+      "personality_traits": [
+        "Thorough",
+        "Trustworthy",
+        "Analytical",
+        "Organized",
+        "Communicative"
+      ],
+      "pakistan_scope": "Steady demand in chartered accountancy firms, corporate tax departments, advisory consultancies, and independent tax practices dealing with FBR/SECP compliance.",
+      "abroad_scope": "Strong opportunities in GCC countries (following VAT and UAE corporate tax rollout), UK, Canada, and Australia for tax and audit professionals.",
+      "certifications_and_exams": [
+        "CA / ACCA / ICMA / PIPFA",
+        "Certified Internal Auditor (CIA)",
+        "Certified Information Systems Auditor (CISA - for IT audit)",
+        "ITP (Income Tax Practitioner) Registration (verify FBR rules)"
+      ],
+      "higher_study_options": [
+        "BS Accounting & Finance / BCom / MCom / LLM Tax Law",
+        "MBA Finance (IBA, LUMS, Hailey College, IoBM)",
+        "Chevening / Commonwealth Scholarships (UK)"
+      ],
+      "freelancing_options": "Good remote opportunities for QuickBooks/Xero bookkeeping, VAT return prep, and US/UK/UAE accounting support.",
+      "salary_range_pkr": {
+        "entry": "PKR 50,000 - 100,000/month (approx., verify)",
+        "mid": "PKR 150,000 - 350,000/month (approx., verify)",
+        "senior": "PKR 380,000 - 900,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate (ICom/FSc/A-Levels) and choose BS Accounting & Finance, BCom, or CA/ACCA.",
+        "Build strong skills in accounting principles, corporate law, and Pakistani tax rules.",
+        "Gain hands-on familiarity with Excel and accounting tools (QuickBooks, Xero, or SAP).",
+        "Train or intern at an audit/tax advisory firm to learn FBR filings and audit working papers.",
+        "Earn professional credentials such as ACCA, CA, CIA, or CISA.",
+        "Work as a Tax Associate or Internal Auditor in industry or a consulting firm.",
+        "Grow into Tax Manager, Internal Audit Head, or independent Tax Advisory Partner."
+      ],
+      "common_roman_urdu_keywords": [
+        "tax",
+        "fbr",
+        "audit",
+        "accounting",
+        "return file karna",
+        "hisab",
+        "consultant",
+        "commerce"
+      ]
+    },
+    {
+      "id": "islamic-banking-finance-officer",
+      "name": "Banking & Islamic Finance Specialist",
+      "field": "Accounting & Finance",
+      "description": "Designs and manages Shariah-compliant banking products, corporate credit facilities, and retail banking operations. Supports Pakistan's rapidly growing Islamic and commercial banking sector.",
+      "required_skills": [
+        "Islamic Finance Contracts (Murabaha, Ijarah, Musharakah)",
+        "Commercial Banking & Credit Risk Analysis",
+        "SBP Prudential Regulations & Compliance",
+        "Financial Statement Assessment",
+        "Relationship & Client Management",
+        "Trade Finance & Letters of Credit (LC)",
+        "Excel & Core Banking Systems",
+        "Ethical & Regulatory Judgment"
+      ],
+      "interests": [
+        "banking",
+        "islamic finance",
+        "economics",
+        "people",
+        "finance",
+        "business"
+      ],
+      "personality_traits": [
+        "Trustworthy",
+        "Client-friendly",
+        "Analytical",
+        "Ethical",
+        "Communicative"
+      ],
+      "pakistan_scope": "Strong hiring in Islamic and conventional banks (Meezan Bank, HBL, UBL, Bank Alfalah, BankIslami, MCB) as Pakistan expands Shariah-compliant banking.",
+      "abroad_scope": "High demand in UAE, Saudi Arabia, Qatar, Bahrain, Malaysia, and UK Islamic finance hubs.",
+      "certifications_and_exams": [
+        "IBP (Institute of Bankers Pakistan) JAIBP / Diplomas",
+        "AAOIFI CIPA / CSAA (Islamic Finance Certifications)",
+        "NIBAF (SBP) Islamic Banking Courses (verify)",
+        "CFA / FRM (for treasury and risk tracks)"
+      ],
+      "higher_study_options": [
+        "MS Islamic Banking & Finance (IBA CEIF, LUMS, IIUI, IMSciences)",
+        "MBA Banking & Finance",
+        "Chevening / IsDB / Commonwealth Scholarships (verify)"
+      ],
+      "freelancing_options": "Limited for core banking roles, though niche consulting in Islamic fintech and financial research exists.",
+      "salary_range_pkr": {
+        "entry": "PKR 55,000 - 120,000/month (approx., verify)",
+        "mid": "PKR 150,000 - 350,000/month (approx., verify)",
+        "senior": "PKR 380,000 - 950,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and pursue BBA, BS Accounting & Finance, or BS Islamic Banking.",
+        "Study banking operations, credit analysis, and Shariah-compliant finance principles.",
+        "Complete a summer internship at a commercial or Islamic bank.",
+        "Apply for Bank Management Trainee Officer (MTO) or Relationship Officer batches.",
+        "Earn IBP (JAIBP) or AAOIFI Islamic finance certifications to accelerate promotion.",
+        "Specialize in corporate credit, trade finance, treasury, or Shariah compliance.",
+        "Advance to Branch/Area Manager, Credit Head, or Islamic Product Structuring Lead."
+      ],
+      "common_roman_urdu_keywords": [
+        "bank",
+        "banking",
+        "islamic banking",
+        "sood free",
+        "meezan",
+        "finance",
+        "loan",
+        "shariah"
+      ]
+    },
+    {
+      "id": "medical-doctor-mbbs",
+      "name": "Medical Doctor (MBBS)",
+      "field": "Medical & Pharmacy",
+      "description": "Diagnoses and treats illnesses in hospitals, clinics, and community health settings after completing formal medical education and licensing. Note: This entry covers general career pathways only and does not provide medical advice.",
+      "required_skills": [
+        "Clinical & Medical Sciences Knowledge",
+        "Patient Communication & Empathy",
+        "Diagnostic Reasoning",
+        "Medical Ethics & Confidentiality",
+        "Emergency & Time Management",
+        "Teamwork with Nurses & Specialists",
+        "Record Keeping & Documentation",
+        "Lifelong Study & Research"
+      ],
+      "interests": [
+        "biology",
+        "helping people",
+        "healthcare",
+        "science",
+        "medicine",
+        "service"
+      ],
+      "personality_traits": [
+        "Compassionate",
+        "Resilient",
+        "Calm under stress",
+        "Disciplined",
+        "Detail-oriented"
+      ],
+      "pakistan_scope": "Essential healthcare role across public teaching hospitals, private hospital chains (Aga Khan, Shaukat Khanum, Shifa), armed forces medical corps, and clinics, though post-house-job competition is high.",
+      "abroad_scope": "Strong global demand in the UK, USA, Australia, Ireland, and Gulf countries after clearing each country's medical licensing exams and residency requirements.",
+      "certifications_and_exams": [
+        "MDCAT (for MBBS admission - verify current PMDC rules)",
+        "PMDC Registration & House Job (verify current NRE/licensing rules)",
+        "FCPS / MCPS (CPSP) or MD/MS for specialization in Pakistan",
+        "USMLE (USA), PLAB/UKMLA (UK), AMC (Australia), or Gulf licensing exams (verify)"
+      ],
+      "higher_study_options": [
+        "FCPS / MS / MD Residency Programs in Pakistan (CPSP / universities)",
+        "MPH (Master of Public Health) locally or via Chevening / Fulbright",
+        "MRCP / MRCS (UK Royal Colleges - verify training routes)"
+      ],
+      "freelancing_options": "Limited; clinical practice requires formal licensing, though licensed doctors may work in regulated telehealth or medical writing.",
+      "salary_range_pkr": {
+        "entry": "PKR 60,000 - 110,000/month (House Officer/MO approx., verify)",
+        "mid": "PKR 150,000 - 350,000/month (PG trainee/Registrar approx., verify)",
+        "senior": "PKR 400,000 - 1,200,000+/month (Consultant/Specialist approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Medical (or A-Levels Biology, Chemistry, Physics) with high grades.",
+        "Pass the MDCAT entry test and secure admission to a PMDC-recognized medical college.",
+        "Complete the 5-year MBBS degree covering preclinical and clinical hospital rotations.",
+        "Complete the mandatory 1-year paid House Job and obtain PMDC registration (verify rules).",
+        "Work as a Medical Officer (MO) or prepare for FCPS Part 1 / MD / MS or foreign exams (USMLE/PLAB).",
+        "Complete 4-5 years of postgraduate residency training in your chosen specialty.",
+        "Practice as a Consultant Specialist, hospital physician, or medical educator."
+      ],
+      "common_roman_urdu_keywords": [
+        "doctor",
+        "mbbs",
+        "medical",
+        "hospital",
+        "mdcat",
+        "ilaj",
+        "dawai",
+        "biology",
+        "mariz"
+      ]
+    },
+    {
+      "id": "dental-surgeon-bds",
+      "name": "Dental Surgeon (BDS)",
+      "field": "Medical & Pharmacy",
+      "description": "Provides oral healthcare, preventive dentistry, and dental procedures in hospitals and private dental practices. Note: This profile describes education and career options only, not medical advice.",
+      "required_skills": [
+        "Dental Anatomy & Oral Sciences",
+        "Manual Dexterity & Fine Precision",
+        "Patient Comfort & Communication",
+        "Sterilization & Clinical Safety",
+        "Treatment Planning & Record Keeping",
+        "Practice & Clinic Management",
+        "Teamwork with Dental Assistants",
+        "Continuous Clinical Learning"
+      ],
+      "interests": [
+        "dentistry",
+        "biology",
+        "precision work",
+        "helping people",
+        "healthcare",
+        "science"
+      ],
+      "personality_traits": [
+        "Steady-handed",
+        "Patient",
+        "Empathetic",
+        "Meticulous",
+        "Entrepreneurial"
+      ],
+      "pakistan_scope": "Opportunities in teaching dental hospitals, private clinics, armed forces dental corps, and self-owned dental practices in urban and semi-urban centers.",
+      "abroad_scope": "Demand in GCC (UAE, Saudi Arabia, Qatar), UK, Australia, and Canada, subject to passing country-specific dental licensing exams and clinical assessments.",
+      "certifications_and_exams": [
+        "MDCAT (for BDS admission - verify PMDC criteria)",
+        "PMDC Registration & 1-year Dental House Job (verify)",
+        "FCPS / MDS / MPhil in Dental Specialties (e.g., Orthodontics, Oral Surgery)",
+        "ORE/LDS (UK), ADC (Australia), NBDE/INBDE (USA), DHA/MOH (UAE - verify)"
+      ],
+      "higher_study_options": [
+        "FCPS / MDS / MPhil Dental Sciences (CPSP & HEC universities)",
+        "Master of Public Health (MPH) or Healthcare Management",
+        "Chevening / Commonwealth / Fulbright Scholarships (verify)"
+      ],
+      "freelancing_options": "Limited; clinical dentistry is strictly in-person and licensed, though academic/dental content writing is possible.",
+      "salary_range_pkr": {
+        "entry": "PKR 45,000 - 90,000/month (House Job/Junior Dentist approx., verify)",
+        "mid": "PKR 120,000 - 300,000/month (approx., varies by clinic/specialty, verify)",
+        "senior": "PKR 350,000 - 900,000+/month (Specialist/Own Clinic approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Medical (or equivalent) and pass the MDCAT admission test.",
+        "Earn a 4-year BDS degree from a PMDC-recognized dental college.",
+        "Complete the mandatory 1-year dental House Job and register with PMDC (verify rules).",
+        "Gain hands-on clinical experience at a dental hospital or established private clinic.",
+        "Decide between opening a private practice or pursuing FCPS / MDS specialization.",
+        "Consider foreign licensing exams (DHA, ORE, ADC) if planning to work abroad.",
+        "Establish yourself as a specialist dental surgeon, clinic owner, or dental faculty member."
+      ],
+      "common_roman_urdu_keywords": [
+        "dentist",
+        "bds",
+        "daant",
+        "dental",
+        "clinic",
+        "medical",
+        "mdcat",
+        "biology"
+      ]
+    },
+    {
+      "id": "pharmacist-pharmd",
+      "name": "Pharmacist (Pharm-D)",
+      "field": "Medical & Pharmacy",
+      "description": "Works across pharmaceutical manufacturing, quality assurance, regulatory affairs, hospital pharmacy, and retail pharmacy management. Note: This entry gives career guidance only and not medical or medication advice.",
+      "required_skills": [
+        "Pharmacology & Pharmaceutics",
+        "Quality Control & GMP Compliance",
+        "Drug Regulatory Documentation (DRAP)",
+        "Hospital & Clinical Pharmacy Workflows",
+        "Analytical Chemistry & Lab Testing",
+        "Supply Chain & Inventory Control",
+        "Patient & Physician Communication",
+        "Ethical & Safety Standards"
+      ],
+      "interests": [
+        "chemistry",
+        "medicine industry",
+        "healthcare",
+        "labs",
+        "quality control",
+        "business"
+      ],
+      "personality_traits": [
+        "Detail-oriented",
+        "Ethical",
+        "Methodical",
+        "Responsible",
+        "Organized"
+      ],
+      "pakistan_scope": "Strong industrial base in Pakistan's large pharmaceutical sector (Getz, GSK, Hilton, Searle, Martin Dow), hospital pharmacies, DRAP/regulatory roles, and retail pharmacy chains.",
+      "abroad_scope": "Strong demand in the UAE, Saudi Arabia, Canada, Australia, UK, and US after completing local pharmacy equivalency and licensing exams.",
+      "certifications_and_exams": [
+        "Pharmacy Council of Pakistan (PCP) Category-A Registration (verify)",
+        "GMP / ISO Quality Assurance Certifications",
+        "PEBC (Canada), KAPS/OPRA (Australia), FPGEE/NAPLEX (USA), DHA/MOH (UAE - verify)",
+        "University admission tests for Pharm-D (verify per university)"
+      ],
+      "higher_study_options": [
+        "MPhil / PhD Pharmaceutics, Pharmacology, or Pharmaceutical Chemistry",
+        "MBA Healthcare / Pharmaceutical Management",
+        "HEC Overseas / Indigenous Scholarships (verify)",
+        "DAAD / Fulbright / Chevening Scholarships"
+      ],
+      "freelancing_options": "Limited for dispensing, though regulatory affairs consulting, medical/scientific writing, and pharmacovigilance remote roles exist.",
+      "salary_range_pkr": {
+        "entry": "PKR 45,000 - 95,000/month (approx., verify)",
+        "mid": "PKR 120,000 - 280,000/month (approx., verify)",
+        "senior": "PKR 300,000 - 750,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Medical (or equivalent) with strong Biology and Chemistry scores.",
+        "Complete a 5-year Pharm-D degree recognized by the Pharmacy Council of Pakistan (PCP).",
+        "Obtain Category-A Pharmacist registration from your Provincial Pharmacy Council (verify).",
+        "Complete internships in both a hospital pharmacy and a pharmaceutical manufacturing plant.",
+        "Choose a track: Pharma QA/Production, Regulatory Affairs, Hospital Pharmacy, or Sales/Marketing.",
+        "Build expertise in GMP standards, drug safety, or clinical pharmacy workflows.",
+        "Pursue MPhil/MBA or international licensing exams for senior management or abroad roles."
+      ],
+      "common_roman_urdu_keywords": [
+        "pharmacy",
+        "pharmacist",
+        "pharm d",
+        "dawai",
+        "medicine factory",
+        "medical store",
+        "chemistry",
+        "pharma"
+      ]
+    },
+    {
+      "id": "allied-health-physiotherapist",
+      "name": "Physiotherapist / Allied Health Specialist (DPT)",
+      "field": "Medical & Pharmacy",
+      "description": "Supports physical rehabilitation, mobility recovery, sports therapy, and allied health diagnostics in hospitals and rehab centers. Note: This profile provides general career overview only, not medical advice.",
+      "required_skills": [
+        "Human Anatomy & Biomechanics",
+        "Rehabilitation & Exercise Program Planning",
+        "Patient Assessment & Progress Tracking",
+        "Empathy & Active Listening",
+        "Hospital & Rehab Equipment Handling",
+        "Sports & Orthopedic Rehab Basics",
+        "Clinical Documentation",
+        "Interdisciplinary Healthcare Teamwork"
+      ],
+      "interests": [
+        "fitness",
+        "rehabilitation",
+        "helping people",
+        "biology",
+        "sports",
+        "healthcare"
+      ],
+      "personality_traits": [
+        "Encouraging",
+        "Patient",
+        "Empathetic",
+        "Energetic",
+        "Observant"
+      ],
+      "pakistan_scope": "Growing awareness and hiring in hospitals, sports academies, orthopedic/rehab clinics, NGOs, and independent physiotherapy practices in major cities.",
+      "abroad_scope": "High demand in the UK (NHS), UAE, Saudi Arabia, Canada, and Australia due to aging populations and sports rehabilitation needs (verify country licensing).",
+      "certifications_and_exams": [
+        "Allied Health Professionals Council (AHPC) Registration (verify latest requirements)",
+        "University admission tests for 5-year DPT (verify)",
+        "DHA / MOH / SCFHS Licensing Exams (for Gulf countries - verify)",
+        "HCPC Registration (UK) / NPTE (USA - verify credential evaluation)"
+      ],
+      "higher_study_options": [
+        "MS Physical Therapy (Orthopedic, Neurological, or Sports Rehab)",
+        "MPH (Master of Public Health)",
+        "Chevening / Commonwealth / Erasmus Scholarships (verify)"
+      ],
+      "freelancing_options": "Limited; physiotherapy is mostly hands-on, though fitness/ergonomics education and telehealth follow-ups exist within regulations.",
+      "salary_range_pkr": {
+        "entry": "PKR 40,000 - 80,000/month (approx., verify)",
+        "mid": "PKR 100,000 - 220,000/month (approx., verify)",
+        "senior": "PKR 250,000 - 600,000+/month (approx., clinic owners vary, verify)"
+      },
+      "roadmap_steps": [
+        "Complete FSc Pre-Medical (or equivalent) with solid Biology grades.",
+        "Enroll in a 5-year HEC-recognized Doctor of Physical Therapy (DPT) program.",
+        "Complete supervised clinical rotations across hospitals and rehabilitation centers.",
+        "Obtain required professional registration (verify current AHPC/provincial guidelines).",
+        "Gain initial work experience under senior physiotherapists in hospitals or sports clinics.",
+        "Pursue specialized training or MS in Sports, Neuro, or Musculoskeletal Physiotherapy.",
+        "Advance to Senior Rehab Specialist, open a licensed clinic, or pursue overseas licensing."
+      ],
+      "common_roman_urdu_keywords": [
+        "physiotherapy",
+        "dpt",
+        "rehab",
+        "warjish",
+        "sports injury",
+        "medical",
+        "allied health",
+        "hospital"
+      ]
+    },
+    {
+      "id": "ui-ux-designer",
+      "name": "UI/UX & Product Designer",
+      "field": "Media & Design",
+      "description": "Designs intuitive, visually appealing digital interfaces for websites, mobile apps, and software products. Combines user research, wireframing, and visual design systems.",
+      "required_skills": [
+        "Figma & Prototyping Tools",
+        "Wireframing & User Flows",
+        "User Research & Usability Testing",
+        "Design Systems & Typography",
+        "Responsive Web & Mobile UI Patterns",
+        "Accessibility & Color Contrast",
+        "Basic HTML/CSS Awareness",
+        "Developer Handoff & Communication"
+      ],
+      "interests": [
+        "design",
+        "apps",
+        "creativity",
+        "technology",
+        "user behavior",
+        "visuals"
+      ],
+      "personality_traits": [
+        "Empathetic",
+        "Creative",
+        "Observant",
+        "Detail-oriented",
+        "Collaborative"
+      ],
+      "pakistan_scope": "High demand in Pakistani software houses, digital agencies, fintechs, and product startups in Lahore, Karachi, and Islamabad.",
+      "abroad_scope": "Strong remote and relocation opportunities across Europe, North America, UK, and Dubai in SaaS and digital product teams.",
+      "certifications_and_exams": [
+        "Google UX Design Professional Certificate",
+        "Interaction Design Foundation (IxDF) Courses",
+        "NCA / IVS / BNU / COMSATS Design Entry Tests (for art/design degrees - verify)"
+      ],
+      "higher_study_options": [
+        "BS / BDes in Communication Design, Interaction Design, or CS",
+        "MS Human-Computer Interaction (HCI) / Interaction Design abroad",
+        "Fulbright / Chevening / Erasmus Scholarships"
+      ],
+      "freelancing_options": "Very strong on Upwork, Fiverr, Dribbble, and Behance for SaaS dashboards, mobile app UI, and website redesigns.",
+      "salary_range_pkr": {
+        "entry": "PKR 60,000 - 120,000/month (approx., verify)",
+        "mid": "PKR 160,000 - 380,000/month (approx., verify)",
+        "senior": "PKR 400,000 - 900,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and pursue a degree in Design, CS, or Media (or self-study alongside any degree).",
+        "Learn design fundamentals: layout, hierarchy, typography, and color theory.",
+        "Master Figma for wireframing, interactive prototypes, and component libraries.",
+        "Study UX research methods and redesign 2-3 existing apps as case studies.",
+        "Publish detailed case studies on Behance, Dribbble, or a personal portfolio site.",
+        "Complete an internship at a software house or design studio.",
+        "Start as a Junior UI/UX Designer and grow into Senior Product Designer or Design Lead."
+      ],
+      "common_roman_urdu_keywords": [
+        "ui ux",
+        "app design",
+        "website design",
+        "figma",
+        "designing",
+        "creative",
+        "screen design"
+      ]
+    },
+    {
+      "id": "graphic-brand-designer",
+      "name": "Graphic Designer & Visual Brand Artist",
+      "field": "Media & Design",
+      "description": "Creates logos, brand identities, packaging, social media creatives, and print/digital visuals that communicate a brand's story. Blends artistic imagination with commercial communication.",
+      "required_skills": [
+        "Adobe Illustrator & Photoshop",
+        "Adobe InDesign (Print & Editorial)",
+        "Logo & Brand Identity Systems",
+        "Typography & Color Theory",
+        "Packaging & Social Media Design",
+        "Creative Concepting & Sketching",
+        "Client Brief Interpretation",
+        "Time & Revision Management"
+      ],
+      "interests": [
+        "art",
+        "drawing",
+        "design",
+        "branding",
+        "colors",
+        "creativity"
+      ],
+      "personality_traits": [
+        "Artistic",
+        "Imaginative",
+        "Patient",
+        "Visual-minded",
+        "Open to feedback"
+      ],
+      "pakistan_scope": "Steady demand across advertising agencies, fashion/textile brands, e-commerce businesses, publishing houses, and corporate marketing teams.",
+      "abroad_scope": "Accessible globally via remote agency work, freelancing, and creative studios in the UAE, UK, Canada, and US.",
+      "certifications_and_exams": [
+        "NCA / IVS / KU / BNU Portfolio & Aptitude Tests (verify)",
+        "Adobe Certified Professional (Illustrator / Photoshop)",
+        "DigiSkills Graphic Design Training (Pakistan - verify current batches)"
+      ],
+      "higher_study_options": [
+        "BFA / BDes in Communication Design or Graphic Design",
+        "MA / MFA Graphic Design or Brand Strategy abroad",
+        "Chevening / Fulbright / Commonwealth Arts Scholarships (verify)"
+      ],
+      "freelancing_options": "One of the largest freelance categories in Pakistan on Fiverr, Upwork, and 99designs (branding, packaging, pitch decks).",
+      "salary_range_pkr": {
+        "entry": "PKR 45,000 - 90,000/month (approx., verify)",
+        "mid": "PKR 110,000 - 250,000/month (approx., verify)",
+        "senior": "PKR 260,000 - 600,000+/month (approx., Art Director/freelance varies, verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and build a creative sketchbook or digital portfolio.",
+        "Pursue a BFA/BDes in Communication Design or structured hands-on design training.",
+        "Master Adobe Illustrator, Photoshop, and InDesign along with typography rules.",
+        "Create 5-6 complete brand identity and packaging projects for your Behance portfolio.",
+        "Intern at an advertising agency, design studio, or e-commerce brand.",
+        "Work as a Junior Graphic Designer or build verified reviews on freelance platforms.",
+        "Advance to Senior Brand Designer, Creative Lead, or Art Director."
+      ],
+      "common_roman_urdu_keywords": [
+        "graphic design",
+        "logo",
+        "photoshop",
+        "art",
+        "drawing",
+        "poster",
+        "brand",
+        "designing",
+        "creative"
+      ]
+    },
+    {
+      "id": "video-editor-motion-designer",
+      "name": "Video Editor & Motion Graphics Artist",
+      "field": "Media & Design",
+      "description": "Edits films, ads, documentaries, and YouTube/social content while creating 2D/3D motion graphics and visual effects. Shapes pacing, sound, and storytelling on screen.",
+      "required_skills": [
+        "Adobe Premiere Pro & DaVinci Resolve",
+        "Adobe After Effects (Motion Graphics)",
+        "Color Grading & Audio Mixing",
+        "Storytelling & Pacing",
+        "2D/3D Animation Basics (Blender / Cinema 4D)",
+        "YouTube & Short-Form Content Formatting",
+        "File & Asset Management",
+        "Deadline Discipline"
+      ],
+      "interests": [
+        "videos",
+        "movies",
+        "youtube",
+        "animation",
+        "music and sound",
+        "storytelling"
+      ],
+      "personality_traits": [
+        "Creative",
+        "Rhythmic",
+        "Patient",
+        "Detail-oriented",
+        "Self-motivated"
+      ],
+      "pakistan_scope": "Booming demand across TV channels, production houses, digital agencies, YouTube creator networks, and e-commerce brands.",
+      "abroad_scope": "Very high remote demand from international YouTubers, podcast networks, SaaS explainer agencies, and Gulf media production houses.",
+      "certifications_and_exams": [
+        "Adobe Certified Professional (Premiere Pro / After Effects)",
+        "Blackmagic Design DaVinci Resolve Certification",
+        "DigiSkills Video Editing & Animation Courses (verify)"
+      ],
+      "higher_study_options": [
+        "BS / BFA in Film, TV, Animation, or Multimedia Design (NCA, BNU, SZABIST, KU)",
+        "International Film & Animation Master's Programs (Fulbright / Chevening)"
+      ],
+      "freelancing_options": "Massive global freelance demand on Upwork, Fiverr, and direct creator retainers for YouTube editing, reels, and motion explainers.",
+      "salary_range_pkr": {
+        "entry": "PKR 50,000 - 100,000/month (approx., verify)",
+        "mid": "PKR 120,000 - 280,000/month (approx., verify)",
+        "senior": "PKR 300,000 - 750,000+/month (approx., strong USD freelance potential, verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and learn basic camera framing and editing concepts.",
+        "Master Adobe Premiere Pro or DaVinci Resolve for clean cutting, audio, and color.",
+        "Learn Adobe After Effects for title animations, transitions, and explainer motion graphics.",
+        "Edit practice reels, short documentaries, or creator videos for a 60-second showreel.",
+        "Intern at a production house, media agency, or creator studio.",
+        "Take on full-time editing roles or international freelance retainers.",
+        "Specialize in 3D motion design (Blender/C4D), commercial color grading, or Post-Production Lead."
+      ],
+      "common_roman_urdu_keywords": [
+        "video editing",
+        "youtube",
+        "animation",
+        "reels",
+        "film",
+        "camera",
+        "after effects",
+        "motion"
+      ]
+    },
+    {
+      "id": "digital-journalist-content-creator",
+      "name": "Journalist, Media Producer & Content Strategist",
+      "field": "Media & Design",
+      "description": "Researches, writes, and produces news stories, podcasts, documentaries, and editorial campaigns across print, broadcast, and digital platforms. Informs and engages audiences ethically.",
+      "required_skills": [
+        "English & Urdu Writing / Scriptwriting",
+        "Investigative Research & Fact-Checking",
+        "Interviewing & Public Speaking",
+        "Digital Storytelling & SEO Writing",
+        "Podcast & Multimedia Production",
+        "Media Law & Journalistic Ethics",
+        "Social Media Audience Growth",
+        "Working Under Breaking-News Deadlines"
+      ],
+      "interests": [
+        "writing",
+        "news",
+        "current affairs",
+        "people",
+        "storytelling",
+        "research"
+      ],
+      "personality_traits": [
+        "Curious",
+        "Articulate",
+        "Ethical",
+        "Fearless",
+        "Observant"
+      ],
+      "pakistan_scope": "Opportunities in national TV/digital newsrooms (Dawn, Geo, Express, independent digital outlets), PR firms, NGOs, and corporate communications.",
+      "abroad_scope": "Opportunities in international media networks, global NGOs, communications consultancies, and regional Gulf/UK newsrooms.",
+      "certifications_and_exams": [
+        "University Mass Communication Entry Tests (verify)",
+        "Reuters / Poynter Digital Journalism & Fact-Checking Courses",
+        "Google News Initiative Training",
+        "CSS / PMS (optional pathway if shifting to Information Group)"
+      ],
+      "higher_study_options": [
+        "BS / MS Mass Communication, Media Studies, or Journalism (KU, PU, NUST, BNU, IBA)",
+        "Chevening Scholarship (UK - popular for journalists)",
+        "Fulbright Scholarship (USA)",
+        "Erasmus Mundus Journalism Program (Europe)"
+      ],
+      "freelancing_options": "Strong freelance options in long-form copywriting, scriptwriting, podcast production, and PR content on Upwork.",
+      "salary_range_pkr": {
+        "entry": "PKR 45,000 - 90,000/month (approx., verify)",
+        "mid": "PKR 110,000 - 250,000/month (approx., verify)",
+        "senior": "PKR 260,000 - 650,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and read quality English and Urdu journalism daily.",
+        "Enroll in BS Mass Communication, Journalism, or English/Social Sciences.",
+        "Write for campus publications, run a blog/newsletter, or produce campus video stories.",
+        "Learn multimedia skills: scriptwriting, fact-checking, basic audio/video, and SEO.",
+        "Intern at a newsroom, digital media platform, or PR agency.",
+        "Start as a Junior Reporter, Content Writer, or Associate Producer.",
+        "Grow into Investigative Journalist, Senior Producer, or Head of Communications."
+      ],
+      "common_roman_urdu_keywords": [
+        "journalism",
+        "sahafat",
+        "news",
+        "likhna",
+        "anchor",
+        "media",
+        "content writing",
+        "interview",
+        "blog"
+      ]
+    },
+    {
+      "id": "advocate-litigation-lawyer",
+      "name": "Litigation Lawyer (Advocate)",
+      "field": "Law",
+      "description": "Represents clients in civil, criminal, family, and constitutional courts by drafting petitions, researching precedents, and arguing cases before judges. Protects legal rights through the court system.",
+      "required_skills": [
+        "Constitutional, Civil & Criminal Law",
+        "Legal Research & Case Precedent Analysis",
+        "Pleading & Petition Drafting",
+        "Courtroom Advocacy & Oral Argument",
+        "Cross-Examination & Evidence Rules",
+        "Client Counseling & Ethics",
+        "English & Urdu Legal Comprehension",
+        "Negotiation & Mediation"
+      ],
+      "interests": [
+        "law",
+        "debating",
+        "justice",
+        "reading",
+        "public speaking",
+        "people"
+      ],
+      "personality_traits": [
+        "Persuasive",
+        "Resilient",
+        "Sharp-minded",
+        "Ethical",
+        "Confident"
+      ],
+      "pakistan_scope": "Established legal practice across District Courts, High Courts (Lahore, Sindh, Peshawar, Balochistan, Islamabad), and the Supreme Court, plus chamber practice.",
+      "abroad_scope": "Litigation licenses are country-specific, though Pakistani LLB graduates can qualify for UK SQE or foreign LLM routes (verify each bar's rules).",
+      "certifications_and_exams": [
+        "HEC LAT (Law Admission Test - mandatory for LLB admission, verify)",
+        "5-Year LLB (Pakistan Bar Council / HEC recognized)",
+        "HEC Law GAT (mandatory for Bar Council enrollment, verify)",
+        "Provincial Bar Council License (Lower Courts -> High Court -> Supreme Court)"
+      ],
+      "higher_study_options": [
+        "LLM (Master of Laws) in Pakistan or UK/USA",
+        "Chevening Scholarship (UK)",
+        "Fulbright Scholarship (USA)",
+        "Bar Training Course (UK Bar - verify UK/PBC equivalence rules)"
+      ],
+      "freelancing_options": "Limited for courtroom advocacy; legal research, contract drafting, and paralegal support exist remotely.",
+      "salary_range_pkr": {
+        "entry": "PKR 25,000 - 70,000/month (initial chamber years can be modest, verify)",
+        "mid": "PKR 120,000 - 350,000/month (approx., varies widely by clientele, verify)",
+        "senior": "PKR 400,000 - 1,500,000+/month (approx., established High Court/SC advocates, verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate (FA/FSc/ICom) or A-Levels and pass the HEC Law Admission Test (LAT).",
+        "Complete a 5-year LLB degree from a Pakistan Bar Council (PBC) recognized university.",
+        "Pass the HEC Law GAT exam and complete mandatory pupillage under a senior Advocate.",
+        "Obtain your Lower Courts advocacy license from the Provincial Bar Council.",
+        "Gain courtroom drafting and argument experience in a litigation chamber.",
+        "Apply for High Court Advocate enrollment after fulfilling required practice years (verify).",
+        "Build a specialized practice in civil, criminal, tax, or constitutional litigation."
+      ],
+      "common_roman_urdu_keywords": [
+        "vakeel",
+        "lawyer",
+        "llb",
+        "adalat",
+        "court",
+        "qanoon",
+        "case",
+        "lat",
+        "insaf"
+      ]
+    },
+    {
+      "id": "corporate-commercial-lawyer",
+      "name": "Corporate & Commercial Lawyer",
+      "field": "Law",
+      "description": "Drafts commercial contracts, advises on mergers, banking, regulatory compliance, and resolves business disputes without always going to trial. Works in corporate law firms or in-house legal teams.",
+      "required_skills": [
+        "Corporate, Contract & Banking Law",
+        "Contract Drafting & Review",
+        "SECP & Regulatory Compliance",
+        "Due Diligence & M&A Basics",
+        "Arbitration & Alternative Dispute Resolution",
+        "Legal Writing & Precision",
+        "Commercial & Business Acumen",
+        "Client Negotiation"
+      ],
+      "interests": [
+        "business",
+        "contracts",
+        "law",
+        "negotiation",
+        "writing",
+        "strategy"
+      ],
+      "personality_traits": [
+        "Precise",
+        "Composed",
+        "Analytical",
+        "Business-minded",
+        "Articulate"
+      ],
+      "pakistan_scope": "Strong corporate demand at top law firms in Karachi, Lahore, and Islamabad, as well as in-house legal departments of banks, telecoms, energy firms, and startups.",
+      "abroad_scope": "High global mobility into Dubai/DIFC, London, and international corporate firms via LLM or UK Solicitors Qualifying Exam (SQE - verify).",
+      "certifications_and_exams": [
+        "HEC LAT & 5-Year LLB (or UK External LLB + equivalence - verify PBC rules)",
+        "HEC Law GAT & Bar Council Enrollment",
+        "UK SQE (Solicitors Qualifying Exam - verify eligibility)",
+        "CIArb (Arbitration Certifications)"
+      ],
+      "higher_study_options": [
+        "LLM in Corporate, Banking, or Commercial Law (LUMS, UK, USA)",
+        "Chevening Scholarship (UK)",
+        "Fulbright Scholarship (USA)",
+        "DAAD / European International Business Law Master's"
+      ],
+      "freelancing_options": "Strong remote opportunities in contract drafting, terms of service/privacy policies, and legal research on Upwork.",
+      "salary_range_pkr": {
+        "entry": "PKR 60,000 - 150,000/month (approx., top corporate firms pay higher, verify)",
+        "mid": "PKR 180,000 - 450,000/month (approx., verify)",
+        "senior": "PKR 500,000 - 1,400,000+/month (approx., Partner/General Counsel, verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and pass the HEC LAT exam.",
+        "Earn a 5-year LLB (e.g., LUMS, PU, SMLA, or recognized institution - verify PBC status).",
+        "Participate in moot court competitions and intern at corporate law firms.",
+        "Pass the Law GAT and enroll with the Bar Council.",
+        "Join a corporate law firm or company legal team as an Associate.",
+        "Master contract drafting, SECP regulations, and commercial transactions.",
+        "Consider a foreign LLM or advance toward Senior Associate, Partner, or General Counsel."
+      ],
+      "common_roman_urdu_keywords": [
+        "corporate lawyer",
+        "company law",
+        "contract",
+        "business law",
+        "vakeel",
+        "legal advisor",
+        "qanoon"
+      ]
+    },
+    {
+      "id": "judicial-civil-service-law",
+      "name": "Judiciary / Civil Judge & Legal Advisor",
+      "field": "Law",
+      "description": "Serves the public justice system as a Civil Judge, Judicial Magistrate, Public Prosecutor, or Government Legal Advisor after passing competitive exams. Upholds impartiality and statutory law.",
+      "required_skills": [
+        "Substantive & Procedural Law (CPC, CrPC, QSO)",
+        "Judgment & Legal Order Writing",
+        "Constitutional & Administrative Law",
+        "Impartial Fact Evaluation",
+        "Urdu & English Legal Fluency",
+        "Case & Docket Management",
+        "Public Service Ethics",
+        "Competitive Exam Preparation"
+      ],
+      "interests": [
+        "justice",
+        "public service",
+        "law",
+        "decision making",
+        "reading",
+        "integrity"
+      ],
+      "personality_traits": [
+        "Impartial",
+        "Calm",
+        "Principled",
+        "Studious",
+        "Decisive"
+      ],
+      "pakistan_scope": "Prestigious public-sector career through Provincial Judicial Services (Civil Judge / Judicial Magistrate), Prosecution Departments, and Law Ministry/AG office.",
+      "abroad_scope": "Limited for domestic judicial roles, though legal policy and governance skills transfer to international UN/development organizations.",
+      "certifications_and_exams": [
+        "HEC LAT & Recognized LLB Degree",
+        "HEC Law GAT & Bar Enrollment (required practice years vary by province - verify)",
+        "Provincial Civil Judge / Judicial Magistrate Exam (PPSC, SPSC, KPPSC, BPSC / High Courts - verify)",
+        "Assistant District Public Prosecutor (ADPP) Exams"
+      ],
+      "higher_study_options": [
+        "LLM in Constitutional / Criminal / Administrative Law",
+        "Judicial Academy Training (post-selection)",
+        "Chevening / Fulbright (for public policy or LLM)"
+      ],
+      "freelancing_options": "Limited (not applicable for serving judicial officers due to conflict-of-interest rules).",
+      "salary_range_pkr": {
+        "entry": "PKR 100,000 - 180,000/month (approx. government judicial pay & allowances, verify)",
+        "mid": "PKR 200,000 - 380,000/month (Senior Civil Judge/ADJ approx., verify)",
+        "senior": "PKR 400,000 - 900,000+/month (District & Sessions Judge approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels, pass LAT, and earn a recognized LLB degree.",
+        "Pass Law GAT and register with the Provincial Bar Council.",
+        "Complete the mandatory minimum years of active Bar practice required by your province (verify).",
+        "Prepare thoroughly for Civil Judge / Judicial Magistrate competitive exams (CPC, CrPC, QSO, Islamic Jurisprudence).",
+        "Clear written exams, psychological assessment, and High Court panel interviews.",
+        "Complete training at the Provincial or Federal Judicial Academy.",
+        "Serve as Civil Judge / Judicial Magistrate and advance to Senior Civil Judge and District & Sessions Judge."
+      ],
+      "common_roman_urdu_keywords": [
+        "judge",
+        "civil judge",
+        "magistrate",
+        "sarkari vakeel",
+        "adalat",
+        "qanoon",
+        "judiciary",
+        "insaf"
+      ]
+    },
+    {
+      "id": "ip-tech-lawyer",
+      "name": "Intellectual Property & Cyber Law Specialist",
+      "field": "Law",
+      "description": "Protects trademarks, copyrights, patents, software licensing, and digital data privacy for startups, creators, and tech firms. Navigates Pakistan's cyber laws and international tech regulations.",
+      "required_skills": [
+        "Intellectual Property Law (IPO-Pakistan Trademarks/Patents)",
+        "Cybercrime & Digital Privacy Law (PECA)",
+        "Software Licensing & SaaS Agreements",
+        "International Data Protection Awareness (GDPR)",
+        "Tech & Startup Legal Advisory",
+        "Dispute Resolution & Takedowns",
+        "Clear Legal Drafting",
+        "Tech Literacy"
+      ],
+      "interests": [
+        "technology",
+        "law",
+        "startups",
+        "copyright",
+        "internet",
+        "innovation"
+      ],
+      "personality_traits": [
+        "Modern-thinking",
+        "Curious",
+        "Analytical",
+        "Detail-oriented",
+        "Adaptable"
+      ],
+      "pakistan_scope": "Emerging niche in major cities serving software exporters, startups, e-commerce brands, media creators, and IP registration firms (IPO-Pakistan).",
+      "abroad_scope": "Strong global demand in the UK, EU, US, and UAE for IP, AI governance, SaaS contracts, and data privacy (CIPP) lawyers.",
+      "certifications_and_exams": [
+        "HEC LAT, LLB, Law GAT & Bar Enrollment",
+        "WIPO Academy IP Courses (World Intellectual Property Organization)",
+        "IAPP CIPP/E or CIPP/US (Data Privacy - verify)",
+        "IPO-Pakistan Trademark/Patent Agent Registration (verify)"
+      ],
+      "higher_study_options": [
+        "LLM in Intellectual Property, Technology, or Cyber Law",
+        "Chevening Scholarship (UK)",
+        "Fulbright Scholarship (USA)",
+        "MIPLC / DAAD IP Law Scholarships (Germany - verify)"
+      ],
+      "freelancing_options": "Strong remote potential drafting SaaS agreements, DMCA takedowns, privacy policies, and trademark research for global startups.",
+      "salary_range_pkr": {
+        "entry": "PKR 55,000 - 120,000/month (approx., verify)",
+        "mid": "PKR 150,000 - 380,000/month (approx., verify)",
+        "senior": "PKR 400,000 - 1,000,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels, pass LAT, and pursue a recognized LLB degree.",
+        "Take electives or WIPO free online courses in Intellectual Property and Cyber Law.",
+        "Pass Law GAT, enroll in the Bar Council, and intern with an IP or tech-focused law firm.",
+        "Learn practical trademark/copyright filings with IPO-Pakistan and SaaS contract drafting.",
+        "Work with startups, software houses, or IP law firms as a Tech/IP Associate.",
+        "Earn global privacy or IP credentials (e.g., WIPO or IAPP CIPP).",
+        "Advance into Tech Legal Counsel, Data Privacy Officer, or Specialist IP Partner."
+      ],
+      "common_roman_urdu_keywords": [
+        "cyber law",
+        "copyright",
+        "trademark",
+        "startup law",
+        "tech lawyer",
+        "online qanoon",
+        "peca",
+        "ip law"
+      ]
+    },
+    {
+      "id": "clinical-counseling-psychologist",
+      "name": "Clinical & Counseling Psychologist",
+      "field": "Psychology & Education",
+      "description": "Assesses emotional, behavioral, and mental health challenges and provides evidence-based therapy and counseling. Works in hospitals, wellness clinics, NGOs, and private practice.",
+      "required_skills": [
+        "Psychological Assessment & Testing",
+        "Counseling & Therapy Techniques (CBT, etc.)",
+        "Active Listening & Empathy",
+        "Research Methods & Psychometrics",
+        "Case History & Ethical Confidentiality",
+        "Crisis Intervention Basics",
+        "Bilingual Communication (Urdu & English)",
+        "Report Writing"
+      ],
+      "interests": [
+        "human mind",
+        "helping people",
+        "mental health",
+        "listening",
+        "research",
+        "behavior"
+      ],
+      "personality_traits": [
+        "Empathetic",
+        "Non-judgmental",
+        "Patient",
+        "Emotionally stable",
+        "Observant"
+      ],
+      "pakistan_scope": "Rapidly growing awareness and demand in hospitals, rehab centers, university wellness centers, NGOs, and online/private therapy practices in major cities.",
+      "abroad_scope": "Strong demand in the UK, Canada, Australia, US, and UAE, though clinical licensure requires country-specific supervised hours and graduate degrees (verify).",
+      "certifications_and_exams": [
+        "BS Psychology + MS/MPhil Clinical Psychology or Post-Magisterial Diploma (PMDCP - verify HEC/institution)",
+        "Supervised Clinical Internship Hours",
+        "Pakistan Psychological Association (PPA) Membership (verify licensing status in Pakistan)"
+      ],
+      "higher_study_options": [
+        "MS / MPhil / PhD Clinical or Counseling Psychology (PU, KU, QAU, NUST, BNU, GCUL)",
+        "Fulbright Scholarship (USA)",
+        "Chevening / Commonwealth Scholarships (UK)"
+      ],
+      "freelancing_options": "Growing regulated tele-counseling opportunities (once qualified/trained), alongside psychology content writing and research assistance.",
+      "salary_range_pkr": {
+        "entry": "PKR 40,000 - 85,000/month (approx., verify)",
+        "mid": "PKR 100,000 - 250,000/month (approx., verify)",
+        "senior": "PKR 250,000 - 650,000+/month (approx., private practice varies, verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate (FA/FSc/ICS) or A-Levels and enroll in a 4-year BS Psychology.",
+        "Build strong foundations in abnormal psychology, research methods, and SPSS/statistics.",
+        "Volunteer or intern at hospitals, mental health NGOs, or special education centers.",
+        "Complete an MS/MPhil or Advanced Diploma in Clinical or Counseling Psychology (essential for practice).",
+        "Finish required supervised clinical hours with real assessment and therapy cases.",
+        "Join a hospital, university counseling center, NGO, or reputable clinic.",
+        "Build specialized practice (CBT, child/adolescent, family therapy) or pursue a PhD."
+      ],
+      "common_roman_urdu_keywords": [
+        "psychology",
+        "zehni sehat",
+        "counseling",
+        "mental health",
+        "psychologist",
+        "dimagh",
+        "stress",
+        "therapy"
+      ]
+    },
+    {
+      "id": "educational-school-counselor",
+      "name": "Educational Psychologist & Student Counselor",
+      "field": "Psychology & Education",
+      "description": "Guides school and college students with learning difficulties, academic stress, study habits, and career/university choices. Bridges students, parents, and teachers to support holistic growth.",
+      "required_skills": [
+        "Career & Academic Counseling",
+        "Child & Adolescent Development",
+        "Learning Assessment & Behavioral Support",
+        "Parent-Teacher Communication",
+        "Workshop & Seminar Facilitation",
+        "Global & Local University Admissions Knowledge",
+        "Empathy & Cultural Sensitivity",
+        "Program Coordination"
+      ],
+      "interests": [
+        "students",
+        "teaching",
+        "career guidance",
+        "psychology",
+        "mentoring",
+        "education"
+      ],
+      "personality_traits": [
+        "Approachable",
+        "Supportive",
+        "Organized",
+        "Communicative",
+        "Patient"
+      ],
+      "pakistan_scope": "Strong hiring in O/A-Level and private school networks (Beaconhouse, Roots, Froebel's, City School, KGS, LGS), universities, and overseas education consultancies.",
+      "abroad_scope": "High demand in international schools across the UAE, Saudi Arabia, Qatar, UK, and North America (often requires teaching/counseling credentials - verify).",
+      "certifications_and_exams": [
+        "MS Educational / Counseling Psychology or MEd",
+        "International School Counselor Certificates (e.g., ASCA / College Counseling Courses)",
+        "Cambridge / IB Counseling Workshops"
+      ],
+      "higher_study_options": [
+        "MS Educational Psychology / MPhil Education (PU, AKU-IED, LUMS SOE, NUST)",
+        "Fulbright Scholarship (USA - Education / Counseling)",
+        "Chevening / Commonwealth Scholarships (UK)"
+      ],
+      "freelancing_options": "Good independent/freelance opportunities in college admissions essay coaching, career counseling sessions, and study skills workshops.",
+      "salary_range_pkr": {
+        "entry": "PKR 50,000 - 95,000/month (approx., verify)",
+        "mid": "PKR 110,000 - 250,000/month (approx., verify)",
+        "senior": "PKR 250,000 - 550,000+/month (approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and pursue a BS in Psychology or Education.",
+        "Volunteer in student mentoring, peer tutoring, or youth development organizations.",
+        "Earn an MS in Counseling/Educational Psychology or MEd / BEd (1.5-year).",
+        "Intern inside a school counseling department or university career office.",
+        "Learn psychometric career tools and Pakistani plus foreign university admission processes.",
+        "Work as a School Counselor, Career Advisor, or Learning Support Specialist.",
+        "Advance to Head of Student Counseling or Educational Consultant."
+      ],
+      "common_roman_urdu_keywords": [
+        "career counselor",
+        "school counselor",
+        "students ki madad",
+        "study guide",
+        "bachon ki psychology",
+        "education",
+        "guidance"
+      ]
+    },
+    {
+      "id": "university-lecturer-researcher",
+      "name": "University Lecturer & Academic Researcher",
+      "field": "Psychology & Education",
+      "description": "Teaches undergraduate and graduate courses, supervises student theses, and conducts peer-reviewed research in universities and think tanks. Shapes future professionals and advances knowledge.",
+      "required_skills": [
+        "Academic Research & Experimental Design",
+        "Statistical Analysis (SPSS, R, Python)",
+        "Scholarly Writing & Journal Publishing",
+        "Lecturing & Curriculum Delivery",
+        "Thesis & Research Supervision",
+        "Grant & Scholarship Proposal Writing",
+        "Critical Thinking & Peer Review",
+        "Public Speaking"
+      ],
+      "interests": [
+        "teaching",
+        "research",
+        "reading",
+        "science",
+        "universities",
+        "mentoring"
+      ],
+      "personality_traits": [
+        "Intellectual",
+        "Patient",
+        "Self-motivated",
+        "Articulate",
+        "Curious"
+      ],
+      "pakistan_scope": "Structured career ladder in HEC-recognized public and private universities (Lecturer -> Assistant Professor -> Associate Professor -> Professor) and policy/social research institutes.",
+      "abroad_scope": "Global academic mobility for PhD fellowships, postdocs, and faculty positions across Europe, North America, UK, Australia, and Gulf universities.",
+      "certifications_and_exams": [
+        "HEC GAT General / GAT Subject (for MS/MPhil & PhD admissions - verify current rules)",
+        "GRE / IELTS / TOEFL (for PhD abroad)",
+        "HEC Eligibility Criteria for Lecturer / Assistant Professor (MPhil/PhD required - verify)"
+      ],
+      "higher_study_options": [
+        "MS / MPhil followed by PhD (mandatory for senior university faculty)",
+        "HEC Overseas & Indigenous PhD Scholarships (verify)",
+        "Fulbright PhD Scholarship (USA)",
+        "DAAD PhD Grants (Germany) & Commonwealth PhD (UK)"
+      ],
+      "freelancing_options": "Good opportunities in statistical data analysis (SPSS/R), academic editing, and research consulting (within academic integrity rules).",
+      "salary_range_pkr": {
+        "entry": "PKR 70,000 - 140,000/month (Lecturer BPS/TTS/private approx., verify)",
+        "mid": "PKR 160,000 - 350,000/month (Assistant Professor approx., verify)",
+        "senior": "PKR 350,000 - 800,000+/month (Associate/Full Professor approx., verify)"
+      },
+      "roadmap_steps": [
+        "Complete a 4-year BS degree in Psychology, Education, or your chosen discipline with high GPA.",
+        "Pass GAT General and complete an MS/MPhil (18 years education) with a strong thesis.",
+        "Publish 1-2 research papers in HEC-recognized or international journals and work as a Research Assistant.",
+        "Apply for Lecturer positions at universities or pursue a PhD locally or abroad via scholarships.",
+        "Complete your PhD and postdoctoral/teaching experience to meet HEC Assistant Professor criteria (verify).",
+        "Supervise BS/MS research students and secure funded research grants.",
+        "Progress through Associate Professor and Full Professor / Department Chair."
+      ],
+      "common_roman_urdu_keywords": [
+        "lecturer",
+        "professor",
+        "university teacher",
+        "research",
+        "phd",
+        "parhana",
+        "ustad",
+        "academic"
+      ]
+    },
+    {
+      "id": "edtech-curriculum-specialist",
+      "name": "Educator & Curriculum / EdTech Designer",
+      "field": "Psychology & Education",
+      "description": "Designs modern curricula, teacher-training programs, and interactive digital learning courses for schools, NGOs, and EdTech companies. Combines pedagogy with technology to improve learning outcomes.",
+      "required_skills": [
+        "Instructional Design & Curriculum Mapping",
+        "Classroom Pedagogy & Assessment Design",
+        "LMS & EdTech Tools (Moodle, Canvas, Articulate)",
+        "Educational Psychology & Learning Theories",
+        "Educational Content & Video Scripting",
+        "Teacher Training & Facilitation",
+        "Data-Driven Learning Evaluation",
+        "Project Coordination"
+      ],
+      "interests": [
+        "teaching",
+        "technology in education",
+        "writing",
+        "designing courses",
+        "youth development",
+        "innovation"
+      ],
+      "personality_traits": [
+        "Creative",
+        "Empathetic",
+        "Structured",
+        "Adaptable",
+        "Mission-driven"
+      ],
+      "pakistan_scope": "Growing roles in EdTech startups (Taleemabad, Noon, Maqsad, Sabaq), private school head offices, Teach For Pakistan, and international education NGOs (British Council, USAID/UNICEF partners).",
+      "abroad_scope": "Strong demand globally for Instructional Designers and Learning Experience Designers in corporate L&D, universities, and EdTech firms.",
+      "certifications_and_exams": [
+        "BEd (1.5-year / 4-year) or MEd for formal school/public teaching",
+        "PPSC / FPSC Educator & Lecturer Tests (for public sector teaching - verify)",
+        "Instructional Design / Google Certified Educator Credentials"
+      ],
+      "higher_study_options": [
+        "BEd / MEd / MPhil Education Leadership & Management (LUMS SOE, AKU-IED, PU)",
+        "Fulbright Scholarship (USA - Education / EdTech)",
+        "Chevening / Commonwealth Scholarships (UK)"
+      ],
+      "freelancing_options": "Strong freelance demand on Upwork for e-learning course creation, LMS setup, instructional design, and curriculum writing.",
+      "salary_range_pkr": {
+        "entry": "PKR 50,000 - 100,000/month (approx., verify)",
+        "mid": "PKR 120,000 - 280,000/month (approx., verify)",
+        "senior": "PKR 300,000 - 700,000+/month (approx., EdTech/NGO leads, verify)"
+      },
+      "roadmap_steps": [
+        "Complete Intermediate/A-Levels and earn a BS in Education, Psychology, or a subject specialty.",
+        "Gain 1-2 years of hands-on classroom teaching or fellowship experience (e.g., Teach For Pakistan).",
+        "Complete a BEd or Master's in Education / Instructional Design (LUMS SOE, AKU-IED, etc.).",
+        "Learn instructional design frameworks (ADDIE, Bloom's Taxonomy) and e-learning tools.",
+        "Build a portfolio of sample lesson plans, assessments, or interactive online modules.",
+        "Apply to EdTech companies, school curriculum teams, or education development NGOs.",
+        "Advance to Curriculum Lead, Instructional Design Manager, or Education Program Director."
+      ],
+      "common_roman_urdu_keywords": [
+        "teacher",
+        "parhana",
+        "education",
+        "edtech",
+        "course banana",
+        "syllabus",
+        "school",
+        "online teaching",
+        "ustad"
+      ]
+    }
+  ]
 }
