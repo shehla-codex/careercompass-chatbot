@@ -5,8 +5,9 @@ Stateful conversation manager and console runner for CareerCompass.
 
 Connects the bilingual NLP pipeline (``chatbot/nlp.py``), intent classifier
 (``chatbot/intents.py``), career matcher/comparator (``chatbot/matcher.py``),
-and conversation memory (``chatbot/memory.py``) to deliver concise, localized
-career guidance for Pakistani students.
+conversation memory (``chatbot/memory.py``), the career match quiz
+(``chatbot/quiz.py``) and the mock interview (``chatbot/interview.py``) to deliver
+concise, localized career guidance for Pakistani students.
 
 Run interactively from the repository root with:
     python -m chatbot.conversation
@@ -18,6 +19,7 @@ import re
 from typing import Any
 
 from chatbot.intents import IntentClassifier
+from chatbot.interview import MockInterview
 from chatbot.matcher import (
     compare_careers,
     extract_skills,
@@ -29,107 +31,35 @@ from chatbot.matcher import (
 )
 from chatbot.memory import ConversationMemory
 from chatbot.nlp import process_query
+from chatbot.quiz import CareerQuiz
 
 # Distinctive Roman Urdu markers (excluding words that collide with standard English like "me"/"to")
 _ROMAN_URDU_MARKERS: frozenset[str] = frozenset(
     {
-        "hai",
-        "hain",
-        "ka",
-        "ki",
-        "ke",
-        "ko",
-        "mein",
-        "aur",
-        "mujhe",
-        "mjhe",
-        "mjhy",
-        "mujy",
-        "batao",
-        "batain",
-        "bataiye",
-        "kitni",
-        "kitna",
-        "kitne",
-        "kya",
-        "kia",
-        "tankhwah",
-        "tankha",
-        "tankhwa",
-        "naukri",
-        "nokri",
-        "parhai",
-        "parhna",
-        "banna",
-        "banu",
-        "banoon",
-        "bahir",
-        "bahar",
-        "wazifa",
-        "rasta",
-        "tareeqa",
-        "tarika",
-        "chahiye",
-        "chahye",
-        "kaise",
-        "kese",
-        "konsa",
-        "konsi",
-        "kaunsa",
-        "kaunsi",
-        "shukriya",
-        "meherbani",
-        "jazakallah",
-        "salam",
-        "assalam",
-        "assalamualaikum",
-        "aoa",
-        "khuda",
-        "allah",
-        "hafiz",
-        "uska",
-        "uski",
-        "iske",
-        "iska",
-        "dono",
-        "farq",
-        "fark",
-        "muqabla",
-        "shuru",
-        "karo",
-        "karun",
-        "karna",
-        "krna",
-        "sarkari",
-        "mawaqay",
-        "maloomat",
-        "mashwara",
-        "taiyari",
-        "tayari",
-        "shoba",
-        "behtar",
-        "behtreen",
-        "seekhna",
-        "zaroori",
-        "paise",
-        "paisa",
-        "kamai",
-        "mahana",
-        "madad",
-        "samjhao",
-        "dikhao",
-        "chalta",
-        "milenge",
-        "pasand",
-        "hoon",
-        "hun",
+        "hai", "hain", "ka", "ki", "ke", "ko", "mein", "aur", "mujhe", "mjhe", "mjhy", "mujy",
+        "batao", "batain", "bataiye", "kitni", "kitna", "kitne", "kya", "kia", "tankhwah",
+        "tankha", "tankhwa", "naukri", "nokri", "parhai", "parhna", "banna", "banu", "banoon",
+        "bahir", "bahar", "wazifa", "rasta", "tareeqa", "tarika", "chahiye", "chahye", "kaise",
+        "kese", "konsa", "konsi", "kaunsa", "kaunsi", "shukriya", "meherbani", "jazakallah",
+        "salam", "assalam", "assalamualaikum", "aoa", "khuda", "allah", "hafiz", "uska", "uski",
+        "iske", "iska", "dono", "farq", "fark", "muqabla", "shuru", "karo", "karun", "karna",
+        "krna", "sarkari", "mawaqay", "maloomat", "mashwara", "taiyari", "tayari", "shoba",
+        "behtar", "behtreen", "seekhna", "zaroori", "paise", "paisa", "kamai", "mahana", "madad",
+        "samjhao", "dikhao", "chalta", "milenge", "pasand", "hoon", "hun",
     }
 )
 
-_EXIT_PATTERN = re.compile(
-    r"\b(?:exit|quit|bye|goodbye|bye\s+bye|allah\s+hafiz|khuda\s+hafiz|fi\s+amanillah)\b",
+# The chat ends only when the WHOLE message is an exit phrase (so a long sentence that merely
+# contains the word "bye" does not close the chat).
+_EXIT_FULL = re.compile(
+    r"^\s*(?:exit|quit|bye|goodbye|good\s+bye|bye\s+bye|allah\s+hafiz|khuda\s+hafiz|fi\s+amanillah)"
+    r"\s*[!.?]*\s*$",
     re.IGNORECASE,
 )
+
+# A goodbye intent also ends the chat, but only for short messages with high confidence.
+_GOODBYE_MAX_WORDS = 4
+_GOODBYE_MIN_CONFIDENCE = 0.5
 
 _INTENT_SUGGESTIONS: dict[str, str] = {
     "career_info": "asking for an overview of a career (e.g., \"Tell me about Software Engineer\")",
@@ -149,7 +79,7 @@ _INTENT_SUGGESTIONS: dict[str, str] = {
 
 
 class ConversationManager:
-    """Orchestrates NLP, intent prediction, career matching, and memory across turns."""
+    """Orchestrates NLP, intent prediction, career matching, quiz, interview and memory."""
 
     def __init__(
         self,
@@ -159,7 +89,10 @@ class ConversationManager:
         self.classifier = classifier if classifier is not None else IntentClassifier()
         self.memory = memory if memory is not None else ConversationMemory()
         self.disclaimer, _ = load_careers_bundle()
+        self.quiz = CareerQuiz()
+        self.interview = MockInterview()
 
+    # ------------------------------------------------------------------ helpers
     @staticmethod
     def _is_roman_urdu(text: str) -> bool:
         """Return True if the raw text contains Roman Urdu tokens."""
@@ -177,6 +110,23 @@ class ConversationManager:
             else "Mazeed maloomat chahiye to zaroor poochein!"
         )
         return f"{reply}\n\n{closing}"
+
+    @staticmethod
+    def _is_exit_message(raw_text: str, intent: str, confidence: float) -> bool:
+        """True only for a whole-message exit phrase, or a short confident goodbye."""
+        if _EXIT_FULL.match(raw_text):
+            return True
+        word_count = len(re.findall(r"[A-Za-z]+", raw_text))
+        return (
+            intent == "goodbye"
+            and confidence >= _GOODBYE_MIN_CONFIDENCE
+            and word_count <= _GOODBYE_MAX_WORDS
+        )
+
+    @staticmethod
+    def _plain_explanation(intent: str, confidence: float = 1.0) -> dict[str, Any]:
+        """Explanation placeholder for turns that do not use the intent classifier."""
+        return {"intent": intent, "confidence": confidence, "top_features": []}
 
     def _format_disclaimer(self) -> str:
         """Return a concise disclaimer block for salary and scholarship replies."""
@@ -326,6 +276,59 @@ class ConversationManager:
             '- "Show all 10 career fields"'
         )
 
+    # ------------------------------------------------------- quiz / interview modes
+    def _build_result(
+        self,
+        reply: str,
+        intent: str,
+        detected_career: str | None = None,
+        should_exit: bool = False,
+        confidence: float = 1.0,
+        explanation: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Common result dictionary for turns handled outside the main intent flow."""
+        self.memory.add_message("assistant", reply)
+        return {
+            "reply": reply,
+            "intent": intent,
+            "confidence": confidence,
+            "detected_career": detected_career,
+            "detected_field": self.memory.last_field,
+            "explanation": explanation or self._plain_explanation(intent, confidence),
+            "should_exit": should_exit,
+        }
+
+    def _start_quiz(self) -> str:
+        self.interview.active = False
+        self.memory.update_context(intent="career_quiz")
+        return self.quiz.start()
+
+    def _start_interview(self, field: str | None) -> str:
+        self.quiz.active = False
+        self.memory.update_context(intent="mock_interview")
+        return self.interview.start(field)
+
+    def _quiz_turn(self, raw_text: str) -> dict[str, Any]:
+        """Treat the message as an answer to the current quiz question."""
+        outcome = self.quiz.answer(raw_text)
+        detected: str | None = None
+        if outcome["done"] and outcome["results"]:
+            top = outcome["results"][0]
+            why = self.quiz.explain_match(top["career_id"])
+            for key, value in self.quiz.answers.items():
+                self.memory.quiz_answers[key] = value
+            self.memory.add_interests(why["matched_interests"])
+            self.memory.add_skills(why["skills_have"])
+            self.memory.update_context(career_id=top["career_id"], field=top["field"], intent="career_quiz")
+            detected = top["career_id"]
+        return self._build_result(outcome["reply"], "career_quiz", detected_career=detected)
+
+    def _interview_turn(self, raw_text: str) -> dict[str, Any]:
+        """Treat the message as an answer to the current interview question."""
+        outcome = self.interview.answer(raw_text)
+        return self._build_result(outcome["reply"], "mock_interview")
+
+    # ------------------------------------------------------------------ main entry
     def respond(self, user_text: str) -> dict[str, Any]:
         """Process one user turn, update memory, and return response + metadata."""
         raw_text = (user_text or "").strip()
@@ -345,6 +348,24 @@ class ConversationManager:
 
         self.memory.add_message("user", raw_text)
 
+        # 0. A whole-message exit phrase always ends the chat, even inside the quiz or interview
+        if _EXIT_FULL.match(raw_text):
+            self.quiz.active = False
+            self.interview.active = False
+            self.memory.update_context(intent="goodbye")
+            reply = self._with_roman_urdu_closing(
+                "Goodbye! Best of luck with your career journey.", is_roman_urdu, farewell=True
+            )
+            return self._build_result(
+                reply, "goodbye", detected_career=self.memory.last_career_id, should_exit=True
+            )
+
+        # 0b. While the quiz or interview is running, every message is an answer
+        if self.quiz.active:
+            return self._quiz_turn(raw_text)
+        if self.interview.active:
+            return self._interview_turn(raw_text)
+
         nlp_result = process_query(raw_text)
         prediction = self.classifier.predict(raw_text)
         explanation = self.classifier.explain(raw_text)
@@ -356,8 +377,8 @@ class ConversationManager:
         detected_careers: list[tuple[str, float]] = nlp_result["detected_careers"]
         detected_fields: list[tuple[str, float]] = nlp_result["detected_fields"]
 
-        # 1. Explicit exit / goodbye handling
-        if raw_intent == "goodbye" or _EXIT_PATTERN.search(raw_text):
+        # 1. Short, confident goodbye (a long message that merely contains "bye" does NOT end the chat)
+        if self._is_exit_message(raw_text, raw_intent, confidence):
             effective_intent = "goodbye"
             reply = self._with_roman_urdu_closing(
                 "Goodbye! Best of luck with your career journey.",
@@ -407,6 +428,8 @@ class ConversationManager:
                     if set(intr.lower().split()) & token_set
                 ]
                 self.memory.add_interests(matched_interests)
+            else:
+                found_skills = []
         else:
             found_skills = []
 
@@ -441,6 +464,8 @@ class ConversationManager:
                 "- **Salaries & Scope:** Approximate PKR salaries, Pakistan & abroad scope\n"
                 "- **Roadmaps & Exams:** Step-by-step plans, PEC/MDCAT/LAT/CA exams & scholarships\n"
                 "- **Skill Gap & Compare:** Check missing skills or compare two careers\n"
+                "- **Career Quiz:** Answer a few questions to find your best career match\n"
+                "- **Mock Interview:** Practice interview questions and get a score\n"
                 "- **Bilingual:** Ask in English or Roman Urdu!"
             )
             self.memory.update_context(intent=effective_intent)
@@ -455,28 +480,29 @@ class ConversationManager:
             self.memory.update_context(intent=effective_intent)
 
         elif effective_intent == "career_quiz":
-            reply = (
-                "I'd love to help you find your best career match! "
-                "Tell me your favorite subjects or interests (for example: coding, biology, "
-                "design, numbers, helping people, or machines), or use the Career Quiz in the app."
+            # Starts the multiple-choice quiz; the next messages are treated as answers
+            reply = self._start_quiz()
+            return self._build_result(
+                reply,
+                "career_quiz",
+                confidence=confidence,
+                explanation=explanation,
             )
-            self.memory.update_context(intent=effective_intent)
 
         elif effective_intent == "mock_interview":
-            target_name = (
-                get_career_by_id(active_career_id)["name"]
-                if active_career_id and get_career_by_id(active_career_id)
-                else "your chosen field"
-            )
-            reply = (
-                f"Great idea! Let's prepare for **{target_name}**.\n"
-                f"Start by answering: *Why are you interested in {target_name}, and what is one skill "
-                f"or project you are proud of?* (Tell me your target career anytime to tailor the questions.)"
-            )
+            # Uses the field of the career being discussed (or the general HR questions)
+            reply = self._start_interview(active_field)
             self.memory.update_context(
                 career_id=active_career_id,
                 field=active_field,
                 intent=effective_intent,
+            )
+            return self._build_result(
+                reply,
+                "mock_interview",
+                detected_career=active_career_id,
+                confidence=confidence,
+                explanation=explanation,
             )
 
         elif effective_intent == "compare_careers":

@@ -1,0 +1,656 @@
+{
+  "general": [
+    {
+      "id": "hr-1",
+      "question": "Tell me about yourself.",
+      "expected_keywords": [
+        "student",
+        "degree",
+        "skills",
+        "project",
+        "interest",
+        "experience",
+        "goal"
+      ],
+      "hint": "Cover your education, one or two skills or projects, and what you want to do next."
+    },
+    {
+      "id": "hr-2",
+      "question": "What are your greatest strengths?",
+      "expected_keywords": [
+        "strength",
+        "example",
+        "team",
+        "learn",
+        "responsible",
+        "problem",
+        "communication"
+      ],
+      "hint": "Name two strengths and back each with a short real example."
+    },
+    {
+      "id": "hr-3",
+      "question": "What is one weakness and how are you improving it?",
+      "expected_keywords": [
+        "weakness",
+        "improve",
+        "learning",
+        "practice",
+        "feedback",
+        "time",
+        "course"
+      ],
+      "hint": "Be honest about a real weakness and show the steps you are taking to improve."
+    },
+    {
+      "id": "hr-4",
+      "question": "Why did you choose this field?",
+      "expected_keywords": [
+        "interest",
+        "passion",
+        "skills",
+        "future",
+        "scope",
+        "inspired",
+        "impact"
+      ],
+      "hint": "Explain what attracted you, a moment that inspired you, and why it suits your skills."
+    },
+    {
+      "id": "hr-5",
+      "question": "Where do you see yourself in five years?",
+      "expected_keywords": [
+        "goal",
+        "grow",
+        "learn",
+        "experience",
+        "certification",
+        "leadership",
+        "contribute"
+      ],
+      "hint": "Describe realistic goals: skills to learn, experience to gain and the role you aim for."
+    }
+  ],
+  "fields": {
+    "Computer Science/IT/AI": [
+      {
+        "id": "cs-1",
+        "question": "What is the difference between a list and a dictionary, and when would you use each?",
+        "expected_keywords": [
+          "list",
+          "dictionary",
+          "key",
+          "value",
+          "index",
+          "lookup",
+          "order"
+        ],
+        "hint": "Lists are ordered collections accessed by index; dictionaries store key-value pairs for fast lookup."
+      },
+      {
+        "id": "cs-2",
+        "question": "How would you debug a program that crashes only sometimes?",
+        "expected_keywords": [
+          "debug",
+          "log",
+          "reproduce",
+          "test",
+          "error",
+          "breakpoint",
+          "isolate"
+        ],
+        "hint": "Reproduce the crash, read logs and error messages, isolate the cause and write a test for it."
+      },
+      {
+        "id": "cs-3",
+        "question": "Why do developers use Git and version control?",
+        "expected_keywords": [
+          "git",
+          "version",
+          "commit",
+          "branch",
+          "history",
+          "collaboration",
+          "merge"
+        ],
+        "hint": "Git tracks every change, lets teams work in branches and merge safely, and allows going back in history."
+      },
+      {
+        "id": "cs-4",
+        "question": "Explain supervised machine learning with a simple example.",
+        "expected_keywords": [
+          "training",
+          "labels",
+          "data",
+          "model",
+          "predict",
+          "accuracy",
+          "test"
+        ],
+        "hint": "A model learns from labelled examples, for instance emails marked spam or not spam, then predicts new ones."
+      }
+    ],
+    "Electrical Engineering": [
+      {
+        "id": "ee-1",
+        "question": "Explain Ohm's law and where you would use it.",
+        "expected_keywords": [
+          "voltage",
+          "current",
+          "resistance",
+          "ohm",
+          "circuit",
+          "formula",
+          "calculate"
+        ],
+        "hint": "V = I x R relates voltage, current and resistance and is used to design and analyse circuits."
+      },
+      {
+        "id": "ee-2",
+        "question": "Why are protection devices such as circuit breakers important in a power system?",
+        "expected_keywords": [
+          "protection",
+          "fault",
+          "breaker",
+          "safety",
+          "overload",
+          "relay",
+          "equipment"
+        ],
+        "hint": "They detect faults and overloads and disconnect the circuit to protect people and equipment."
+      },
+      {
+        "id": "ee-3",
+        "question": "What is the difference between AC and DC and where is each used?",
+        "expected_keywords": [
+          "alternating",
+          "direct",
+          "transmission",
+          "battery",
+          "frequency",
+          "voltage",
+          "transformer"
+        ],
+        "hint": "AC changes direction and is used for power grids; DC flows one way and is used in batteries and electronics."
+      },
+      {
+        "id": "ee-4",
+        "question": "What is a PLC and why is it used in industry?",
+        "expected_keywords": [
+          "plc",
+          "automation",
+          "control",
+          "sensor",
+          "industry",
+          "program",
+          "ladder"
+        ],
+        "hint": "A programmable logic controller automates machines by reading sensors and controlling outputs."
+      }
+    ],
+    "Mechanical Engineering": [
+      {
+        "id": "me-1",
+        "question": "What is the first law of thermodynamics?",
+        "expected_keywords": [
+          "energy",
+          "conserved",
+          "heat",
+          "work",
+          "system",
+          "internal",
+          "transfer"
+        ],
+        "hint": "Energy cannot be created or destroyed, only converted: heat added equals work done plus change in internal energy."
+      },
+      {
+        "id": "me-2",
+        "question": "What is the role of CAD software in mechanical design?",
+        "expected_keywords": [
+          "cad",
+          "design",
+          "model",
+          "drawing",
+          "solidworks",
+          "simulation",
+          "prototype"
+        ],
+        "hint": "CAD creates accurate 3D models and drawings, lets you test designs virtually and reduces prototype cost."
+      },
+      {
+        "id": "me-3",
+        "question": "How does preventive maintenance reduce machine breakdowns?",
+        "expected_keywords": [
+          "preventive",
+          "inspection",
+          "schedule",
+          "failure",
+          "downtime",
+          "lubrication",
+          "maintenance"
+        ],
+        "hint": "Scheduled inspections and servicing find wear early, which reduces unplanned downtime and repair cost."
+      },
+      {
+        "id": "me-4",
+        "question": "Why is safety important in a factory or plant?",
+        "expected_keywords": [
+          "safety",
+          "hazard",
+          "protective",
+          "procedure",
+          "risk",
+          "training",
+          "standards"
+        ],
+        "hint": "Safety procedures, protective equipment and training prevent injuries and keep production running."
+      }
+    ],
+    "Civil Engineering": [
+      {
+        "id": "ce-1",
+        "question": "Why is seismic design important for buildings in Pakistan?",
+        "expected_keywords": [
+          "earthquake",
+          "seismic",
+          "code",
+          "structure",
+          "load",
+          "safety",
+          "design"
+        ],
+        "hint": "Pakistan has active fault lines, so buildings follow seismic codes to resist ground shaking and protect lives."
+      },
+      {
+        "id": "ce-2",
+        "question": "What is the difference between concrete and reinforced concrete?",
+        "expected_keywords": [
+          "concrete",
+          "steel",
+          "tension",
+          "compression",
+          "reinforcement",
+          "strength",
+          "beam"
+        ],
+        "hint": "Concrete is strong in compression but weak in tension; steel bars added to it carry tensile forces."
+      },
+      {
+        "id": "ce-3",
+        "question": "How do you manage a construction site schedule?",
+        "expected_keywords": [
+          "schedule",
+          "planning",
+          "primavera",
+          "budget",
+          "materials",
+          "labour",
+          "progress"
+        ],
+        "hint": "Break work into tasks, plan resources, track progress against the schedule and update it regularly."
+      },
+      {
+        "id": "ce-4",
+        "question": "Why is soil testing done before construction?",
+        "expected_keywords": [
+          "soil",
+          "foundation",
+          "bearing",
+          "capacity",
+          "test",
+          "settlement",
+          "design"
+        ],
+        "hint": "Soil tests show how much load the ground can bear, which decides the foundation type and prevents settlement."
+      }
+    ],
+    "Business & Management": [
+      {
+        "id": "bm-1",
+        "question": "What is a marketing funnel?",
+        "expected_keywords": [
+          "awareness",
+          "interest",
+          "conversion",
+          "customer",
+          "funnel",
+          "sales",
+          "audience"
+        ],
+        "hint": "It describes the customer journey from awareness to interest, decision and purchase."
+      },
+      {
+        "id": "bm-2",
+        "question": "How does supply chain management reduce costs?",
+        "expected_keywords": [
+          "supplier",
+          "inventory",
+          "logistics",
+          "demand",
+          "forecast",
+          "cost",
+          "delivery"
+        ],
+        "hint": "Better forecasting, supplier negotiation and inventory control reduce waste and delivery cost."
+      },
+      {
+        "id": "bm-3",
+        "question": "How would you handle a conflict between two team members?",
+        "expected_keywords": [
+          "listen",
+          "conflict",
+          "communication",
+          "solution",
+          "neutral",
+          "respect",
+          "team"
+        ],
+        "hint": "Listen to both sides, stay neutral, find the root cause and agree on a fair solution."
+      },
+      {
+        "id": "bm-4",
+        "question": "What does a business analyst or product manager do?",
+        "expected_keywords": [
+          "requirements",
+          "stakeholder",
+          "product",
+          "users",
+          "priority",
+          "agile",
+          "data"
+        ],
+        "hint": "They gather requirements, prioritise features and connect business goals with the technical team."
+      }
+    ],
+    "Accounting & Finance": [
+      {
+        "id": "af-1",
+        "question": "What is the difference between an income statement and a balance sheet?",
+        "expected_keywords": [
+          "profit",
+          "revenue",
+          "expenses",
+          "assets",
+          "liabilities",
+          "equity",
+          "period"
+        ],
+        "hint": "The income statement shows profit over a period; the balance sheet shows assets, liabilities and equity on a date."
+      },
+      {
+        "id": "af-2",
+        "question": "Why do companies need an audit?",
+        "expected_keywords": [
+          "audit",
+          "accuracy",
+          "financial",
+          "statements",
+          "compliance",
+          "trust",
+          "independent"
+        ],
+        "hint": "An independent audit checks that financial statements are accurate and follow standards, building trust."
+      },
+      {
+        "id": "af-3",
+        "question": "What is IFRS and why is it important?",
+        "expected_keywords": [
+          "ifrs",
+          "standards",
+          "reporting",
+          "international",
+          "comparable",
+          "consistent",
+          "financial"
+        ],
+        "hint": "IFRS are international accounting standards that make financial reports consistent and comparable."
+      },
+      {
+        "id": "af-4",
+        "question": "How do you use Excel in finance work?",
+        "expected_keywords": [
+          "excel",
+          "formula",
+          "model",
+          "pivot",
+          "forecast",
+          "budget",
+          "analysis"
+        ],
+        "hint": "Formulas, pivot tables and models help with budgets, forecasts and financial analysis."
+      }
+    ],
+    "Medical & Pharmacy": [
+      {
+        "id": "mp-1",
+        "question": "Why is patient communication important for healthcare professionals?",
+        "expected_keywords": [
+          "patient",
+          "listen",
+          "empathy",
+          "trust",
+          "explain",
+          "confidentiality",
+          "communication"
+        ],
+        "hint": "Clear, empathetic communication builds trust, helps patients follow advice and respects confidentiality."
+      },
+      {
+        "id": "mp-2",
+        "question": "What does medical ethics mean to you?",
+        "expected_keywords": [
+          "ethics",
+          "consent",
+          "confidentiality",
+          "patient",
+          "honesty",
+          "duty",
+          "respect"
+        ],
+        "hint": "Respecting patient consent, privacy and honesty, and always acting in the patient's best interest."
+      },
+      {
+        "id": "mp-3",
+        "question": "Why is Good Manufacturing Practice (GMP) important in pharmacy?",
+        "expected_keywords": [
+          "quality",
+          "safety",
+          "gmp",
+          "regulation",
+          "testing",
+          "documentation",
+          "drug"
+        ],
+        "hint": "GMP ensures every batch of medicine is made safely, tested and documented to meet quality standards."
+      },
+      {
+        "id": "mp-4",
+        "question": "How do you manage stress and long study hours in a medical career?",
+        "expected_keywords": [
+          "time",
+          "management",
+          "schedule",
+          "discipline",
+          "teamwork",
+          "rest",
+          "support"
+        ],
+        "hint": "Plan your time, stay disciplined, rely on teammates and keep healthy routines."
+      }
+    ],
+    "Media & Design": [
+      {
+        "id": "md-1",
+        "question": "What makes a good logo?",
+        "expected_keywords": [
+          "simple",
+          "memorable",
+          "brand",
+          "typography",
+          "color",
+          "versatile",
+          "identity"
+        ],
+        "hint": "A good logo is simple, memorable and works in different sizes and colours while reflecting the brand."
+      },
+      {
+        "id": "md-2",
+        "question": "What is the difference between UI and UX design?",
+        "expected_keywords": [
+          "interface",
+          "user",
+          "experience",
+          "research",
+          "usability",
+          "wireframe",
+          "figma"
+        ],
+        "hint": "UI is how a product looks; UX is how it feels to use, based on user research and usability."
+      },
+      {
+        "id": "md-3",
+        "question": "How do you handle client feedback and revisions?",
+        "expected_keywords": [
+          "feedback",
+          "client",
+          "brief",
+          "revision",
+          "listen",
+          "deadline",
+          "communication"
+        ],
+        "hint": "Listen carefully, refer to the brief, agree on the changes and manage deadlines."
+      },
+      {
+        "id": "md-4",
+        "question": "Why is storytelling important in video editing or journalism?",
+        "expected_keywords": [
+          "story",
+          "audience",
+          "pacing",
+          "structure",
+          "emotion",
+          "message",
+          "engage"
+        ],
+        "hint": "A clear story structure keeps the audience engaged and delivers the message effectively."
+      }
+    ],
+    "Law": [
+      {
+        "id": "lw-1",
+        "question": "What is the difference between civil law and criminal law?",
+        "expected_keywords": [
+          "civil",
+          "criminal",
+          "dispute",
+          "punishment",
+          "state",
+          "compensation",
+          "court"
+        ],
+        "hint": "Civil law settles disputes between parties; criminal law deals with offences against the state and punishment."
+      },
+      {
+        "id": "lw-2",
+        "question": "Why is legal research important before arguing a case?",
+        "expected_keywords": [
+          "precedent",
+          "research",
+          "statute",
+          "case",
+          "argument",
+          "judgment",
+          "evidence"
+        ],
+        "hint": "Research finds relevant statutes and past judgments that support your argument."
+      },
+      {
+        "id": "lw-3",
+        "question": "What does professional ethics mean for a lawyer?",
+        "expected_keywords": [
+          "confidentiality",
+          "client",
+          "honesty",
+          "ethics",
+          "court",
+          "duty",
+          "integrity"
+        ],
+        "hint": "Protecting client confidentiality, being honest with the court and acting with integrity."
+      },
+      {
+        "id": "lw-4",
+        "question": "What is a contract and what makes it valid?",
+        "expected_keywords": [
+          "offer",
+          "acceptance",
+          "consideration",
+          "agreement",
+          "consent",
+          "capacity",
+          "legal"
+        ],
+        "hint": "A valid contract needs offer, acceptance, consideration, free consent and legal capacity."
+      }
+    ],
+    "Psychology & Education": [
+      {
+        "id": "pe-1",
+        "question": "Why are active listening and empathy important in counselling?",
+        "expected_keywords": [
+          "listen",
+          "empathy",
+          "trust",
+          "client",
+          "non-judgmental",
+          "confidentiality",
+          "support"
+        ],
+        "hint": "They build trust so clients feel safe to share, and they guide effective support."
+      },
+      {
+        "id": "pe-2",
+        "question": "What is the role of research methods in psychology?",
+        "expected_keywords": [
+          "research",
+          "sample",
+          "data",
+          "hypothesis",
+          "statistics",
+          "ethics",
+          "results"
+        ],
+        "hint": "Research methods test ideas with data, using proper samples, statistics and ethical rules."
+      },
+      {
+        "id": "pe-3",
+        "question": "How would you design a lesson for students with different learning levels?",
+        "expected_keywords": [
+          "lesson",
+          "objectives",
+          "activities",
+          "assessment",
+          "differentiate",
+          "feedback",
+          "students"
+        ],
+        "hint": "Set clear objectives, use varied activities, assess regularly and give feedback."
+      },
+      {
+        "id": "pe-4",
+        "question": "How can technology improve teaching and learning?",
+        "expected_keywords": [
+          "technology",
+          "online",
+          "interactive",
+          "engagement",
+          "lms",
+          "resources",
+          "access"
+        ],
+        "hint": "Online tools and interactive content increase engagement and make resources accessible."
+      }
+    ]
+  }
+}
