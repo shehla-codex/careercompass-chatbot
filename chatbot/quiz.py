@@ -236,7 +236,8 @@ class CareerQuiz:
                     choice = self._match_option_text(text, q["options"])
                 if choice is None:
                     return {"reply": "Please reply with ONE option number (like 1 or 2) per message, "
-                                     "or type the option in words.\n\n" + self.format_question(),
+                                     "or type the option in words. "
+                                     "(Type 'stop' to leave the quiz.)\n\n" + self.format_question(),
                             "done": False, "stopped": False, "results": []}
                 label, kw = q["options"][choice]
                 self.answers[q["id"]] = label
