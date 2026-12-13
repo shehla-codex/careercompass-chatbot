@@ -6,9 +6,9 @@
 | Author | Registration No. |
 |---|---|
 | Shehla Bibi | F25608069 |
-| Manhal Fida | F265608057 |
+| Manhal Fida | F25608057 |
 
-**Live demo:** _add your Streamlit link here after deployment_
+**Live demo:** https://careercompass-chatbot-ddycodtachycaankrtec8f.streamlit.app/
 
 ---
 
