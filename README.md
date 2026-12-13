@@ -1,158 +1,157 @@
 # CareerCompass: An AI-Based Career Guidance Chatbot for Pakistani Students
 
-**Course:** CS-280 (Artificial Intelligence)  
-**Status:** Working app: NLP/ML core + optional Generative AI (Gemini) counsellor
+**Course:** CS-280 Artificial Intelligence (Project-Based Learning)  
+**Topic:** Interactive AI Chatbot Development: career guidance in English and Roman Urdu  
+
+| Author | Registration No. |
+|---|---|
+| Shehla Bibi | F25608069 |
+| Manhal Fida | F265608057 |
+
+**Live demo:** _add your Streamlit link here after deployment_
 
 ---
 
-## Overview
+## 1. What is CareerCompass?
 
-**CareerCompass** is an AI-powered career counselling chatbot built specifically for Pakistani students (Matric, FSc/ICS/ICom/FA, O/A-Levels, and undergraduate levels). It helps students discover suitable academic and professional pathways, identify skill gaps, and plan step-by-step career roadmaps localized to Pakistan's education system and job market.
+CareerCompass is a Python and Streamlit chatbot that guides Pakistani students (Matric, FSc/ICS/FA, O/A-Levels, undergraduates) in choosing a career. A student can type a question in **English or Roman Urdu** (for example *"Mujhe AI aur coding mein interest hai, konsi degree best rahegi?"*) and the chatbot understands the intent, finds the right information and answers.
 
-To ensure accessibility across Pakistan, CareerCompass is designed to understand and respond smoothly to both **English** and **Roman Urdu** queries (for example, *"Mujhe AI aur coding mein interest hai, konsi degree best rahegi?"*).
+It covers **10 career fields and 40 careers**, and 12 detailed field guides (Computer Science is split into Software, AI and Data Science, and Cyber Security) with a roadmap, universities, approximate fee level, scope and industry demand.
 
----
+**Fields:** Computer Science / IT / AI, Electrical Engineering, Mechanical Engineering, Civil Engineering, Business & Management, Accounting & Finance, Medical & Pharmacy, Media & Design, Law, Psychology & Education.
 
-## Supported Career Fields (10 Fields)
+## 2. Problem statement
 
-1. **Computer Science / IT / AI**
-2. **Electrical Engineering**
-3. **Mechanical Engineering**
-4. **Civil Engineering**
-5. **Business & Management**
-6. **Accounting & Finance**
-7. **Medical & Pharmacy**
-8. **Media & Design**
-9. **Law**
-10. **Psychology & Education**
+Pakistani students often choose a degree without clear information: which fields exist, what they pay, which entry tests are needed, which universities offer them and what skills to learn. Advice is scattered and mostly in English. CareerCompass puts this in one conversational assistant that also understands Roman Urdu.
 
----
+## 3. Objectives
 
-## Features
+* Understand student questions in English and Roman Urdu, including spelling mistakes.
+* Recommend careers from the student's quiz answers, interests and skills.
+* Give roadmaps, entry tests, universities, scholarships and approximate salaries for Pakistan.
+* Remember the conversation and answer follow-up questions.
+* Explain *why* the bot gave an answer (explainable AI).
+* Optionally use a real Large Language Model, grounded in the project's own data.
 
-- **Career Match Quiz:** Interactive interest, aptitude, and academic-background quiz to rank the best-fitting fields out of the 10 supported domains.
-- **Skill-Gap Analysis:** Compares a student's current technical and soft skills against target field requirements and highlights what to learn next.
-- **Career Roadmaps:** Stage-by-stage progression ladders (from school/intermediate to university, internships, and specialization) with visual progress tracking.
-- **Career Comparison:** Side-by-side comparison of any two fields across eligibility, required skills, Pakistani market scope, and growth trajectory.
-- **Pakistan-Specific Certifications & Higher-Study Guidance:** Localized guidance on entry tests (ECAT, NET, MDCAT, LAT, NAT), HEC-recognized university degrees, professional/regulatory bodies (PEC, PMDC, ICAP/ACCA, PBC), and industry certifications.
-- **Mock Interview:** Practice field-specific interview questions with structured tips and feedback to prepare students for university admissions and entry-level jobs.
-- **Roman Urdu Support:** Bilingual NLP pipeline capable of normalizing Roman Urdu spelling variations alongside standard English text.
+## 4. Screenshots
 
----
+| Dashboard (offline mode) | AI Career Assistant (Generative AI active) |
+|---|---|
+| ![Dashboard](docs/screenshots/01-dashboard.png) | ![AI Assistant](docs/screenshots/02-ai-assistant.png) |
 
-## Project Structure
+| Career Assessment | Career Roadmap |
+|---|---|
+| ![Assessment](docs/screenshots/03-career-assessment.png) | ![Roadmap](docs/screenshots/04-career-roadmap.png) |
 
-```text
-careercompass-chatbot/
-├── .streamlit/
-│   └── config.toml          # Royal blue & beige Streamlit theme
-├── assets/                  # Compass logo, field icons, and UI graphics
-├── chatbot/
-│   ├── __init__.py          # Package initialization
-│   ├── nlp.py               # English & Roman Urdu text preprocessing
-│   ├── intents.py           # Bilingual intent classification
-│   ├── matcher.py           # Career matching, skill-gap & comparison logic
-│   ├── memory.py            # Conversation state & student profile memory
-│   └── roadmap.py           # Career roadmaps, local guidance & mock interviews
-├── data/
-│   ├── careers.json         # Knowledge base for the 10 career fields
-│   └── intents.json         # Bilingual intent patterns & response templates
-├── tests/
-│   ├── __init__.py
-│   └── test_chatbot.py      # Pytest test suite
-├── app.py                   # Streamlit web UI entry point
-├── requirements.txt         # Project dependencies
-├── .gitignore               # Python & environment ignore rules
-└── README.md                # Project documentation
+| Explore Careers | Pakistan Universities |
+|---|---|
+| ![Explore](docs/screenshots/05-explore-careers.png) | ![Universities](docs/screenshots/06-pakistan-universities.png) |
+
+| Career Comparison | Saved Career Plans |
+|---|---|
+| ![Comparison](docs/screenshots/07-career-comparison.png) | ![Saved](docs/screenshots/08-saved-plans.png) |
+
+## 5. Features
+
+* **Chat** with greeting, 16 intents, unknown-input handling, exit option, New Chat, Clear Chat and chat history.
+* **Career Match Quiz:** 8 questions, ranked results from all 40 careers.
+* **Mock Interview:** 5 questions with keyword-based scoring and feedback.
+* **Skill-gap analysis** and **side-by-side career comparison**.
+* **Pakistan Universities** page: entry tests, scholarships, and per-field guides with university list and fee levels.
+* **Roadmap** progress tracker, saved career plans, light and dark theme.
+* **Voice** input and "Listen" button (optional).
+* **"Why this answer?"** panel showing the detected intent, confidence and matched keywords.
+* **Smart mode** (optional Generative AI) with Retry button, typing indicator and follow-up suggestions.
+
+## 6. System design
+
+```
+Browser  ->  Streamlit app (app.py)
+                |
+                +-- NLP pipeline (chatbot/nlp.py)         cleaning, Roman Urdu mapping, typo correction
+                +-- Intent classifier (chatbot/intents.py) TF-IDF + Logistic Regression
+                +-- Matcher / Quiz (matcher.py, quiz.py)   TF-IDF + cosine similarity
+                +-- Conversation manager + memory          follow-ups, modes, session context
+                +-- Knowledge base (data/*.json, field_guides.py)
+                +-- Smart mode (llm.py)  ->  retrieval (RAG)  ->  LLM API (optional)
 ```
 
----
+## 7. AI techniques used (how and why)
 
-## Design Direction
-
-- **Color Palette:** Royal Blue (`#4169E1` / `#1F3FAE`) and Beige (`#E8DCC4` / `#F5F0E1`) with Dark Navy (`#14213D`) text, configured in `.streamlit/config.toml`.
-- **Planned Visual Elements:** A compass logo icon, dedicated icons for each of the 10 career fields, a roadmap/ladder-style progress visual, and a clean conversational chat layout.
-
----
-
-## Setup Instructions
-
-1. **Clone or open the repository:**
-   ```bash
-   git clone <repository-url>
-   cd careercompass-chatbot
-   ```
-
-2. **Create and activate a virtual environment:**
-   - **Windows (PowerShell):**
-     ```powershell
-     python -m venv .venv
-     .venv\Scripts\Activate.ps1
-     ```
-   - **macOS / Linux:**
-     ```bash
-     python3 -m venv .venv
-     source .venv/bin/activate
-     ```
-
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Run the Streamlit application:**
-   ```bash
-   streamlit run app.py
-   ```
-
-5. **Run the test suite:**
-   ```bash
-   pytest
-   ```
-
-
----
-
-## AI techniques (how and why)
-
-| Layer | Technique | Why |
+| Layer | Technique | Why we chose it |
 |---|---|---|
-| Text cleaning | Lower-casing, Roman Urdu mapping, rapidfuzz typo correction | Students mix English and Roman Urdu and make spelling mistakes |
-| Intent detection | TF-IDF (word + character n-grams) + Logistic Regression, 16 intents | Fast, explainable, works offline |
-| Career matching | TF-IDF + cosine similarity over 40 careers | Ranks careers against quiz answers and skills |
-| Smart mode (optional) | Retrieval-Augmented Generation (RAG) + Google Gemini | Natural answers to any wording, grounded in the project's own data |
+| Text preparation | Lower-casing, Roman Urdu dictionary mapping, `rapidfuzz` typo correction | Students mix English and Roman Urdu and make spelling mistakes |
+| Intent detection | TF-IDF (word and character n-grams) + Logistic Regression, confidence threshold 0.35 | Fast, explainable, works offline, small data |
+| Career matching | TF-IDF vectors + cosine similarity over 40 careers | Ranks careers against quiz answers and skills |
+| Skill gap | Keyword and fuzzy matching of skills | Shows what is missing for a target career |
+| Mock interview | Keyword scoring | Simple, transparent feedback |
+| Retrieval | TF-IDF cosine similarity over careers and 12 field guides, plus alias keywords and recent messages for follow-ups | Finds the right facts instead of relying on keywords alone |
+| Generative AI (optional) | Retrieval-Augmented Generation (RAG) with an LLM | Natural answers to any wording, grounded in project data |
 
 ### Smart mode (Generative AI)
-1. **Retrieve:** TF-IDF cosine similarity finds the most relevant careers (`data/careers.json`) and field guides (`chatbot/field_guides.py`: 12 fields with roadmap, universities, approximate fee levels, scope and industry demand). The last user messages are included so follow-up questions work.
-2. **Augment:** the retrieved facts, the student's assessment results (quiz answers, skills, interests) and the last 12 messages of the current chat are put in the prompt.
-3. **Generate:** the configured LLM (Groq `openai/gpt-oss-120b` or Google Gemini) writes the answer. The system prompt asks it to separate CareerCompass data, approximate estimates and general guidance, and never to invent exact fees or cut-offs.
+1. **Retrieve:** the question (plus recent messages) is matched against careers and field guides.
+2. **Augment:** retrieved facts, the student's assessment results (quiz answers, skills, interests) and the **last 12 messages** of the current chat are placed in the prompt.
+3. **Generate:** the configured LLM writes the answer. The system prompt asks it to separate *CareerCompass data*, *approximate estimates* and *general guidance*, to quote fees only as bands, and never to invent facts.
 
-Without an API key the app still works with the offline NLP engine, and the sidebar shows **Offline NLP** instead of **Smart AI**.
+Providers: **Groq** (`openai/gpt-oss-120b`, used in our tests) or **Google Gemini**. Both are optional. Without an API key the app still works with the offline NLP engine, and the header shows **Offline NLP** instead of **Generative AI active**.
 
-Limits: input up to 1500 characters, 15 AI requests per minute, friendly error messages, and a **Retry** button.
-Memory is **session-based** (current chat plus saved chat history on the same device). It is not permanent AI memory.
-Fees are approximate bands, not official figures: always verify on the university website.
+Safety and limits: input is validated (maximum 1500 characters), 15 AI requests per minute, friendly error messages, a **Retry** button, and API keys are never written to code, logs or GitHub.
 
-## Setup
+## 8. Setup
+
 ```
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-### API key (never commit it)
-* **Local:** copy `.env.example` to `.env`, set `LLM_PROVIDER=groq` and `GROQ_API_KEY=your key` (or `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=...`). `.env` is in `.gitignore`.
-* **Streamlit Community Cloud:** App settings -> Secrets, add:
+### Optional: enable Generative AI
+Copy `.env.example` to `.env` and fill in **one** provider (the `.env` file is ignored by Git):
+
+```
+LLM_PROVIDER=groq
+GROQ_API_KEY=your_key_here
+```
+Get a Groq key at https://console.groq.com/keys. For Gemini use `LLM_PROVIDER=gemini` and `GEMINI_API_KEY`.
+
+### Deployment on Streamlit Community Cloud
+1. Push the repository to GitHub (never commit `.env` or keys).
+2. On https://share.streamlit.io choose this repository, branch `main`, main file `app.py`.
+3. In **Advanced settings -> Secrets** add:
 ```
 LLM_PROVIDER = "groq"
-GROQ_API_KEY = "your key"
+GROQ_API_KEY = "your_key_here"
 ```
-* Optional: `GROQ_MODEL` (default `openai/gpt-oss-120b`) or `GEMINI_MODEL` (`auto` picks the newest stable flash model). Groq has a free tier without a credit card; the Gemini free tier is not available for every project or region.
 
-## Tests
+## 9. Testing and results
+
 ```
 python -m pytest -q
 ```
-The Gemini service is never called in tests: HTTP is mocked, so the tests run offline.
+**315 automated tests pass** (NLP, intents, matcher, conversation, quiz, interview, storage, accounts, voice, UI pages, retrieval, and the LLM integration). The LLM tests mock the network, so they run offline and check: new questions, different wordings, follow-ups, assessment context, New/Clear Chat, history, missing API key, invalid responses and connection failures. The intent classifier scores about 99% on held-out phrases (see `tests/intent_results.md`).
 
-## Deployment note
-On Streamlit Community Cloud the disk is temporary, so saved chats and accounts can disappear when the app restarts.
+We also tested the real Groq API manually through the app (question, follow-up question, comparison question).
+
+## 10. Limitations
+
+* **Salaries and fees are approximate** (fees are shown only as bands). Always verify on the university website. The data is not live.
+* The generative answers can contain mistakes. Smart mode is grounded in our data but the LLM can still make errors.
+* Memory is **session based**: the bot remembers the current chat (last 12 messages) and the saved chat history of the same device. It is not permanent AI memory.
+* On Streamlit Community Cloud the disk is temporary, so saved chats and local accounts can disappear when the app restarts.
+* When Smart mode is on, the student's question and the retrieved data are sent to the LLM provider. Students should not type personal information. We do not claim end-to-end encryption.
+* Voice features need extra packages and an internet connection.
+
+## 11. Future work
+
+Live university data, more fields and cities, a bigger Roman Urdu dictionary, user feedback buttons to improve answers.
+
+## 12. Project structure
+
+```
+app.py                  Streamlit app (9 pages)
+chatbot/                nlp, intents, matcher, quiz, interview, conversation, memory,
+                        storage, auth, voice, llm (Smart mode), field_guides, ui_helpers
+data/                   careers.json, intents.json, interview_questions.json, roman_urdu_map.json
+docs/screenshots/       screenshots used in this README
+tests/                  automated tests
+.env.example            template for API keys (never commit the real .env)
+```
