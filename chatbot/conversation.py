@@ -61,6 +61,26 @@ _EXIT_FULL = re.compile(
 _GOODBYE_MAX_WORDS = 4
 _GOODBYE_MIN_CONFIDENCE = 0.5
 
+# When a student names only a FIELD (not one career) and asks about one of these topics, the chatbot
+# answers for ALL careers of that field instead of just listing them.
+_FIELD_SUMMARY_INTENTS: frozenset[str] = frozenset(
+    {"salary", "roadmap", "certifications", "higher_study", "abroad_scope", "freelancing", "skill_gap"}
+)
+_APPROX_NOTE = re.compile(r"\s*\([^)]*(?:approx|verify)[^)]*\)", re.IGNORECASE)
+
+
+def _compact(text: str) -> str:
+    """Drop notes like '(approx., verify)' so one-line summaries stay readable."""
+    return _APPROX_NOTE.sub("", text or "").strip()
+
+
+def _first_sentence(text: str) -> str:
+    """First sentence of a longer text (used for field-level summaries)."""
+    cleaned = (text or "").strip()
+    match = re.search(r"(?<=[.!?])\s", cleaned)
+    return cleaned[: match.start()].strip() if match else cleaned
+
+
 _INTENT_SUGGESTIONS: dict[str, str] = {
     "career_info": "asking for an overview of a career (e.g., \"Tell me about Software Engineer\")",
     "salary": "checking PKR salary ranges (e.g., \"What is the salary of a Doctor?\")",
@@ -227,6 +247,46 @@ class ConversationManager:
             f"{career['description']}\n"
             f"**Pakistan Scope:** {career['pakistan_scope']}"
         )
+
+    def _format_field_summary(self, intent: str, field_name: str) -> str:
+        """Answer a topic (salary, roadmap, ...) for ALL careers of one field in a few lines."""
+        careers = get_careers_by_field(field_name)
+        titles = {
+            "salary": "Approximate monthly salary (PKR)",
+            "roadmap": "How to start",
+            "certifications": "Key certifications and exams",
+            "higher_study": "Higher study and scholarships",
+            "abroad_scope": "Scope abroad",
+            "freelancing": "Freelancing options",
+            "skill_gap": "Core skills to build",
+        }
+        lines = [f"**{titles.get(intent, 'Overview')} - {field_name}:**"]
+        for career in careers:
+            name = career["name"]
+            if intent == "salary":
+                sal = career["salary_range_pkr"]
+                lines.append(
+                    f"- **{name}:** entry {_compact(sal['entry'])} | mid {_compact(sal['mid'])} | senior {_compact(sal['senior'])}"
+                )
+            elif intent == "roadmap":
+                lines.append(f"- **{name}:** {career['roadmap_steps'][0]}")
+            elif intent == "certifications":
+                lines.append(f"- **{name}:** " + "; ".join(_compact(c) for c in career["certifications_and_exams"][:3]))
+            elif intent == "higher_study":
+                lines.append(f"- **{name}:** " + "; ".join(_compact(o) for o in career["higher_study_options"][:3]))
+            elif intent == "abroad_scope":
+                lines.append(f"- **{name}:** {_first_sentence(career['abroad_scope'])}")
+            elif intent == "freelancing":
+                lines.append(f"- **{name}:** {_first_sentence(career['freelancing_options'])}")
+            elif intent == "skill_gap":
+                lines.append(f"- **{name}:** " + "; ".join(career["required_skills"][:3]))
+            else:
+                lines.append(f"- **{name}**")
+        first = careers[0]["name"] if careers else "a career"
+        lines.append(f"\nWhich one would you like to explore? Type its name (for example *{first}*) for full details.")
+        if intent in {"salary", "higher_study"}:
+            lines.append("\n" + self._format_disclaimer())
+        return "\n".join(lines)
 
     def _format_comparison_reply(self, id_a: str, id_b: str) -> str:
         """Build a concise side-by-side comparison reply for two career IDs."""
@@ -546,7 +606,10 @@ class ConversationManager:
                 self.memory.update_context(intent=effective_intent)
 
         elif field_only_mention and active_field:
-            reply = self._format_field_prompt(active_field)
+            if effective_intent in _FIELD_SUMMARY_INTENTS:
+                reply = self._format_field_summary(effective_intent, active_field)
+            else:
+                reply = self._format_field_prompt(active_field)
             self.memory.update_context(
                 field=active_field,
                 intent=effective_intent,
@@ -575,7 +638,10 @@ class ConversationManager:
                 else:
                     reply = self._format_smart_fallback(top_3)
             elif active_field:
-                reply = self._format_field_prompt(active_field)
+                if effective_intent in _FIELD_SUMMARY_INTENTS:
+                    reply = self._format_field_summary(effective_intent, active_field)
+                else:
+                    reply = self._format_field_prompt(active_field)
                 self.memory.update_context(field=active_field, intent=effective_intent)
             else:
                 reply = (

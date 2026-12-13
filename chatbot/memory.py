@@ -37,6 +37,15 @@ class ConversationMemory:
         """Append a message to the rolling 10-message conversation buffer."""
         self._history.append({"role": role, "text": text})
 
+    def replace_last_assistant_message(self, text: str) -> None:
+        """Replace the latest assistant message in memory (used when LLM refines a reply)."""
+        items = list(self._history)
+        for idx in range(len(items) - 1, -1, -1):
+            if items[idx]["role"] == "assistant":
+                items[idx]["text"] = text
+                self._history = deque(items, maxlen=self.MAX_HISTORY_MESSAGES)
+                return
+
     def add_skills(self, skills: list[str]) -> None:
         """Add new skills to ``user_skills`` without duplicates, preserving order."""
         existing = {s.lower() for s in self.user_skills}

@@ -21,7 +21,10 @@ dist/
 htmlcov/
 .tox/
 
-# Streamlit secrets (never commit API keys or credentials)
+# Local environment variables & Streamlit secrets (never commit API keys or credentials)
+.env
+.env.*
+!.env.example
 .streamlit/secrets.toml
 
 # Data / logs / temporary files
@@ -38,3 +41,5 @@ htmlcov/
 .DS_Store
 Thumbs.db
 desktop.ini
+data/user_data.json
+data/users/
