@@ -107,7 +107,7 @@ def test_ask_llm_sends_the_key_the_model_the_rules_and_the_data(monkeypatch):
 
 def test_ask_llm_sends_only_the_recent_history_with_gemini_role_names(monkeypatch):
     sent = install_fake_urlopen(monkeypatch, gemini_answer("ok"))
-    history = [("user" if i % 2 == 0 else "assistant", f"message {i}") for i in range(10)]
+    history = [("user" if i % 2 == 0 else "assistant", f"message {i}") for i in range(16)]
     llm.ask_llm("next question", history, "DATA", "k")
     contents = json.loads(sent[0].data.decode("utf-8"))["contents"]
     assert len(contents) == llm.MAX_HISTORY_MESSAGES + 1
@@ -274,3 +274,11 @@ def test_input_validation_and_rate_limiter():
         assert ok is True and err is None
     ok, timestamps, err = llm.check_rate_limit(timestamps, now=105.0)
     assert ok is False and "Rate limit" in err
+
+
+def test_rejected_key_message_shows_googles_reason_but_never_the_key():
+    body = json.dumps({"error": {"message": "bad credentials secret-key-xyz"}}).encode("utf-8")
+    exc = error.HTTPError("https://example.test", 401, "Unauthorized", {}, io.BytesIO(body))
+    message = llm._error_message(exc, "secret-key-xyz")
+    assert "rejected" in message and "bad credentials" in message
+    assert "secret-key-xyz" not in message

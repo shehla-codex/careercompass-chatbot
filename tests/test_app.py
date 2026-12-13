@@ -277,3 +277,18 @@ def test_completed_assessment_feeds_ai_context(data_dir, monkeypatch):
     at.chat_input[0].set_value("What skills should I learn next?").run()
     assert not at.exception
     assert captured and "Submitted Assessment Top Matches" in captured[-1]
+
+
+def test_universities_page_shows_field_guide_for_every_field(data_dir):
+    from chatbot.field_guides import CAREER_FIELD_TO_GUIDES, FIELD_GUIDES
+    from chatbot.matcher import get_all_fields
+
+    at = click(guest_app(), "nav_universities")
+    assert not at.exception
+    for field in get_all_fields():
+        at = at.selectbox(key="uni_field_select").set_value(field).run()
+        assert not at.exception, field
+        page = " ".join(m.value for m in at.markdown)
+        first_guide = FIELD_GUIDES[CAREER_FIELD_TO_GUIDES[field][0]]
+        assert first_guide["universities"][0]["name"] in page, field
+        assert "Roadmap" in page

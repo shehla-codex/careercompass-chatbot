@@ -22,6 +22,14 @@ import streamlit as st
 from chatbot.auth import GUEST_NAME, AuthStore, normalize_username
 from chatbot.conversation import ConversationManager
 from chatbot.intents import IntentClassifier
+from chatbot.field_guides import (
+    CAREER_FIELD_TO_GUIDES,
+    FEE_BANDS,
+    FEE_DISCLAIMER,
+    FIELD_GUIDES,
+    FIELD_NAMES,
+    SCHOLARSHIP_NOTE,
+)
 from chatbot.interview import MockInterview, build_feedback, load_interview_data, score_answer
 from chatbot.llm import (
     SUPPORTED_MODELS,
@@ -196,15 +204,15 @@ def stop_modes(manager: ConversationManager) -> None:
 def smart_mode_ready() -> bool:
     """True when Smart mode is enabled in Settings and a Gemini key is available."""
     store: UserStore = st.session_state["store"]
-    return bool(store.get_setting("smart_mode")) and get_api_key(store.get_setting("llm_api_key")) is not None
+    return bool(store.get_setting("smart_mode")) and get_api_key(store.get_setting("llm_api_key"), store.get_setting("llm_provider")) is not None
 
 
 def smart_reply(text: str, manager: ConversationManager) -> tuple[str | None, str | None]:
     """Retrieve matching career facts + assessment context and ask the configured LLM to reply."""
     store: UserStore = st.session_state["store"]
-    key = get_api_key(store.get_setting("llm_api_key"))
+    key = get_api_key(store.get_setting("llm_api_key"), store.get_setting("llm_provider"))
     if key is None:
-        return None, "No Gemini API key configured."
+        return None, "No API key configured for the selected AI provider."
     timestamps = st.session_state.get("llm_timestamps", [])
     allowed, updated_ts, rate_err = check_rate_limit(timestamps)
     st.session_state["llm_timestamps"] = updated_ts
@@ -263,7 +271,7 @@ def handle_text(text: str, via_voice: bool = False) -> None:
         with st.spinner("Generating personalized counseling response..."):
             answer, problem = smart_reply(clean_text, manager)
         if answer:
-            reply, meta["source"] = answer, "gemini"
+            reply, meta["source"] = answer, "llm"
             manager.memory.replace_last_assistant_message(answer)
             if not manager.memory.last_career_id:
                 ctx_careers = select_context_careers(clean_text, manager.memory)
@@ -337,7 +345,7 @@ def render_audio(text: str, autoplay: bool) -> None:
 def render_meta(meta: dict) -> None:
     """Render confidence, 'Why this answer?' details, and quiz chart under assistant replies."""
     rows = explanation_rows(meta.get("explanation"))
-    if meta.get("source") == "gemini":
+    if meta.get("source") in ("gemini", "llm"):
         st.caption("Smart Mode: generated using CareerCompass knowledge base")
     if meta.get("note"):
         st.caption(f"Smart Mode unavailable ({meta['note']}) — showing standard response.")
@@ -682,7 +690,7 @@ def render_messages() -> None:
                 render_meta(message["meta"])
             if message["role"] == "assistant":
                 is_latest = index == len(messages) - 1 and index > 0
-                has_retry = is_latest and bool((message.get("meta") or {}).get("note") or (message.get("meta") or {}).get("source") == "gemini")
+                has_retry = is_latest and bool((message.get("meta") or {}).get("note") or (message.get("meta") or {}).get("source") in ("gemini", "llm"))
                 if autoplay_index == index:
                     render_audio(message["content"], autoplay=True)
                 elif has_retry:
@@ -703,7 +711,7 @@ def page_chat() -> None:
         _prov, _mod = get_llm_config(store.get_setting("llm_provider"), store.get_setting("llm_model"))
         ai_status = f"Generative AI active ({_prov.title()} • {_mod})"
     elif store.get_setting("smart_mode"):
-        ai_status = "Offline knowledge mode — add GEMINI_API_KEY in .env, secrets, or Settings for Generative AI"
+        ai_status = "Offline knowledge mode — add GEMINI_API_KEY or GROQ_API_KEY in .env, secrets, or Settings for Generative AI"
     else:
         ai_status = "Offline knowledge mode — enable Smart Mode in Settings for Generative AI"
     header_cols[0].markdown(
@@ -1055,6 +1063,44 @@ def page_explore() -> None:
                     st.rerun()
 
 
+def render_field_guide(gid: str) -> None:
+    """Show one field guide: degrees, scope, industry demand, roadmap and universities with fee BANDS."""
+    g = FIELD_GUIDES[gid]
+    esc = html.escape
+    st.markdown(
+        f'<div class="cc-panel"><h4>{esc(FIELD_NAMES[gid])}</h4>'
+        f'<p>{esc(g["overview"])}</p>'
+        f'<p><b>Degrees:</b> {esc(", ".join(g["degrees"]))} ({esc(g["duration"])})<br>'
+        f'<b>Entry:</b> {esc(g["entry"])}<br><b>Tests:</b> {esc(g["tests"])}</p>'
+        f'<p><b>Scope in Pakistan / industry demand:</b> {esc(g["scope_pk"])}<br>'
+        f'<b>Scope abroad:</b> {esc(g["scope_abroad"])}<br>'
+        f'<b>Industries:</b> {esc(", ".join(g["industries"]))}</p></div>',
+        unsafe_allow_html=True,
+    )
+    steps = "".join(
+        f"<li><b>{esc(t)}</b> ({esc(d)}): {esc(x)}</li>" for t, x, d in g["roadmap"]
+    )
+    st.markdown(f'<div class="cc-panel"><h4>Roadmap</h4><ol>{steps}</ol></div>', unsafe_allow_html=True)
+    rows = "".join(
+        f"<tr><td>{esc(u['name'])}</td><td>{esc(u['city'])}</td><td>{esc(u['sector'])}</td>"
+        f"<td>{esc(FEE_BANDS[u['tier']]['label'])}</td><td>{esc(u['programs'])}</td></tr>"
+        for u in g["universities"]
+    )
+    st.markdown(
+        '<div class="cc-panel"><h4>Universities (approximate fee level)</h4>'
+        '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">'
+        "<tr><th align=left>University</th><th align=left>City</th><th align=left>Sector</th>"
+        f"<th align=left>Fee level</th><th align=left>Programmes</th></tr>{rows}</table></div></div>",
+        unsafe_allow_html=True,
+    )
+    used = sorted({u["tier"] for u in g["universities"]})
+    with st.expander("What do the fee levels mean?"):
+        for tier in used:
+            st.write(f"**{FEE_BANDS[tier]['label']}:** {FEE_BANDS[tier]['range']}")
+        st.caption(FEE_DISCLAIMER)
+        st.caption(SCHOLARSHIP_NOTE)
+
+
 def page_universities() -> None:
     """Pakistan-specific entry tests, regulatory bodies, degrees, and scholarship guide from careers.json."""
     st.markdown(
@@ -1084,6 +1130,16 @@ def page_universities() -> None:
             f'<ul>{items}</ul></div>',
             unsafe_allow_html=True,
         )
+
+    guide_ids = CAREER_FIELD_TO_GUIDES.get(chosen_field, [])
+    if guide_ids:
+        st.markdown('<div class="cc-section-label">Field Guide: Roadmap, Universities & Fee Levels</div>', unsafe_allow_html=True)
+        if len(guide_ids) == 1:
+            render_field_guide(guide_ids[0])
+        else:
+            for tab, gid in zip(st.tabs([FIELD_NAMES[g] for g in guide_ids]), guide_ids):
+                with tab:
+                    render_field_guide(gid)
 
     st.markdown('<div class="cc-section-label">Careers in This Field</div>', unsafe_allow_html=True)
     field_careers = get_careers_by_field(chosen_field)
@@ -1285,10 +1341,10 @@ def page_settings() -> None:
         store.set_setting("llm_model", chosen_model)
         st.session_state.pop("llm_model", None)
 
-    if get_api_key(None):
+    if get_api_key(None, store.get_setting("llm_provider")):
         st.caption("API key detected from environment / .env / Streamlit secrets.")
     key_text = st.text_input(
-        "Gemini API key",
+        "API key (for the selected provider)",
         value=store.get_setting("llm_api_key") or "",
         type="password",
         key="llm_key_input",

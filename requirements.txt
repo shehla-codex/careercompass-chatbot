@@ -1,6 +1,6 @@
 scikit-learn
 rapidfuzz
-streamlit
+streamlit>=1.40
 pandas
 numpy
 pytest

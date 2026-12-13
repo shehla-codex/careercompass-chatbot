@@ -31,6 +31,14 @@ from urllib import error, request
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from chatbot.field_guides import (
+    CAREER_FIELD_TO_GUIDES,
+    FEE_BANDS,
+    FEE_DISCLAIMER,
+    FIELD_ALIASES,
+    FIELD_GUIDES,
+    FIELD_NAMES,
+)
 from chatbot.matcher import get_all_fields, get_career_by_id, get_careers_by_field, load_careers_bundle
 from chatbot.nlp import normalize_roman_urdu, preprocess, process_query
 
@@ -42,13 +50,25 @@ API_KEY_ENV = "GEMINI_API_KEY"
 PROVIDER_ENV = "LLM_PROVIDER"
 MODEL_ENV = "GEMINI_MODEL"
 
+GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_KEY_ENV = "GROQ_API_KEY"
+GROQ_MODEL_ENV = "GROQ_MODEL"
+USER_AGENT = "CareerCompass/1.0 (student project)"
+
 DEFAULT_PROVIDER = "gemini"
 DEFAULT_MODEL = "gemini-2.5-flash"
-SUPPORTED_PROVIDERS: tuple[str, ...] = ("gemini",)
-SUPPORTED_MODELS: tuple[str, ...] = ("auto", "gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash")
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+SUPPORTED_PROVIDERS: tuple[str, ...] = ("gemini", "groq")
+GROQ_MODELS: tuple[str, ...] = (DEFAULT_GROQ_MODEL, "openai/gpt-oss-20b")  # self-serve models; Groq retired the Llama 3 ones
+SUPPORTED_MODELS: tuple[str, ...] = (
+    "auto", "gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash", *GROQ_MODELS,
+)
+PROVIDER_LABELS = {"gemini": "Gemini", "groq": "Groq"}
 
 MAX_CONTEXT_CAREERS = 4
-MAX_HISTORY_MESSAGES = 6
+MAX_HISTORY_MESSAGES = 12
+MAX_CONTEXT_GUIDES = 2
+MAX_OUTPUT_TOKENS = 2000
 MAX_INPUT_CHARS = 1500
 MAX_REQUESTS_PER_MINUTE = 15
 
@@ -63,6 +83,8 @@ Core counseling responsibilities:
 Truthfulness & grounding rules:
 - Use the CareerCompass DATA in the message as your trusted knowledge base for Pakistani degrees, entry tests, certifications, scope, and approximate PKR salaries.
 - Clearly distinguish between: (a) retrieved CareerCompass facts, (b) approximate estimates (always remind students to verify salaries, scholarships, and exam rules from official sources), and (c) general AI career guidance.
+- University names, cities, programmes, fee BANDS, scope and industry demand come from the FIELD GUIDES in the data. Quote fee bands only as bands, never as exact fees. If a university or programme is not in the data, say you are not sure and tell the student to check the university website.
+- Structure longer answers so the student can tell the three kinds of content apart, for example with short labels such as "From CareerCompass data", "Approximate estimate" and "My guidance".
 - Never invent exact university cutoffs, exam dates, or salary figures. Say clearly when a detail is not in the data or should be verified.
 - Answer in the same language style as the student: English, or Roman Urdu if the student writes Roman Urdu.
 - Be detailed when planning roadmaps or comparisons, and concise when answering simple questions.
@@ -122,19 +144,24 @@ def _resolve_config_value(env_key: str, stored_value: str | None = None) -> str 
     return clean_stored or None
 
 
-def get_api_key(stored_key: str | None = None) -> str | None:
-    """Return the configured Gemini API key (env -> .env -> Streamlit secrets -> Settings)."""
-    return _resolve_config_value(API_KEY_ENV, stored_key)
-
-
 def get_llm_config(
     stored_provider: str | None = None,
     stored_model: str | None = None,
 ) -> tuple[str, str]:
     """Return ``(provider, model)`` resolved from env / secrets / saved Settings."""
     provider = (_resolve_config_value(PROVIDER_ENV, stored_provider) or DEFAULT_PROVIDER).lower()
+    if provider == "groq":
+        model = _resolve_config_value(GROQ_MODEL_ENV) or (stored_model if stored_model in GROQ_MODELS else None)
+        return provider, model or DEFAULT_GROQ_MODEL
     model = _resolve_config_value(MODEL_ENV, stored_model) or "auto"
     return provider, model
+
+
+def get_api_key(stored_key: str | None = None, stored_provider: str | None = None) -> str | None:
+    """Return the API key of the active provider (env -> .env -> Streamlit secrets -> Settings)."""
+    provider = get_llm_config(stored_provider)[0]
+    env_name = GROQ_KEY_ENV if provider == "groq" else API_KEY_ENV
+    return _resolve_config_value(env_name, stored_key)
 
 
 def validate_user_input(text: str, max_chars: int = MAX_INPUT_CHARS) -> tuple[str | None, str | None]:
@@ -250,6 +277,98 @@ def select_context_careers(
     return selected[:MAX_CONTEXT_CAREERS]
 
 
+_GUIDE_STOP_WORDS = sorted(
+    set(TfidfVectorizer(stop_words="english").get_stop_words() or []) | {"pakistan", "pakistani", "bs", "degree", "career", "university", "universities"}
+)
+
+
+def _guide_text(gid: str) -> str:
+    g = FIELD_GUIDES[gid]
+    unis = " ".join(f"{u['name']} {u['city']} {u['programs']}" for u in g["universities"])
+    return " ".join(
+        [FIELD_NAMES[gid], " ".join(g["degrees"]), g["overview"], g["scope_pk"], g["scope_abroad"],
+         " ".join(g["industries"]), g["tests"], unis]
+    ).lower()
+
+
+@lru_cache(maxsize=1)
+def _guide_retriever() -> tuple[list[str], TfidfVectorizer, Any]:
+    """TF-IDF index over the 12 field guides (degrees, scope, industries, universities)."""
+    ids = list(FIELD_GUIDES)
+    vectorizer = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, stop_words=_GUIDE_STOP_WORDS)
+    matrix = vectorizer.fit_transform([_guide_text(i) for i in ids])
+    return ids, vectorizer, matrix
+
+
+def select_field_guides(
+    text: str,
+    memory: Any = None,
+    history: list[tuple[str, str]] | None = None,
+    limit: int = MAX_CONTEXT_GUIDES,
+    min_sim: float = 0.06,
+) -> list[str]:
+    """RETRIEVE field guide ids by TF-IDF cosine similarity. Recent user turns help follow-ups."""
+    ids, vectorizer, matrix = _guide_retriever()
+
+    def _sims(q: str) -> Any:
+        tokens = normalize_roman_urdu(preprocess(q))
+        clean = " ".join(tokens) if tokens else q.lower().strip()
+        vec = vectorizer.transform([clean])
+        return cosine_similarity(vec, matrix)[0] if vec.nnz else None
+
+    recent = [m for role, m in (history or [])[-6:] if role == "user"]
+    now = _sims(text)
+    ctx = _sims(" ".join(recent + [text])) if recent else None
+    scores = [0.0] * len(ids)
+    for part, weight in ((now, 1.0), (ctx, 0.5)):
+        if part is not None:
+            for i, v in enumerate(part):
+                scores[i] += weight * float(v)
+    padded = f" {text.lower()} "
+    for i, gid in enumerate(ids):
+        scores[i] += 0.5 * sum(1 for alias in FIELD_ALIASES.get(gid, []) if alias in padded)
+    ranked = sorted(range(len(ids)), key=lambda i: -scores[i])
+    chosen = [ids[i] for i in ranked[:limit] if scores[i] >= min_sim]
+    if not chosen:
+        fields = []
+        found = process_query(text)["detected_fields"]
+        if found:
+            fields.append(found[0][0])
+        if getattr(memory, "last_field", None):
+            fields.append(memory.last_field)
+        for f in fields:
+            chosen = list(CAREER_FIELD_TO_GUIDES.get(f, []))[:limit]
+            if chosen:
+                break
+    return chosen[:limit]
+
+
+def format_field_guides(guide_ids: list[str]) -> str:
+    """AUGMENT: compact text for the prompt (universities, fee BANDS, scope, industries, roadmap)."""
+    if not guide_ids:
+        return ""
+    blocks: list[str] = []
+    tiers: set[str] = set()
+    for gid in guide_ids:
+        g = FIELD_GUIDES[gid]
+        unis = "; ".join(
+            f"{u['name']} ({u['city']}, {u['sector']}, fee band: {u['tier']}) - {u['programs']}"
+            for u in g["universities"]
+        )
+        tiers.update(u["tier"] for u in g["universities"])
+        steps = " -> ".join(step[0] for step in g["roadmap"])
+        blocks.append(
+            f"FIELD GUIDE: {FIELD_NAMES[gid]}\n"
+            f"Degrees: {', '.join(g['degrees'])} ({g['duration']})\n"
+            f"Entry: {g['entry']}. Tests: {g['tests']}\n"
+            f"Scope in Pakistan: {g['scope_pk']}\nScope abroad: {g['scope_abroad']}\n"
+            f"Industries: {', '.join(g['industries'])}\n"
+            f"Roadmap: {steps}\nUniversities: {unis}"
+        )
+    legend = "; ".join(f"{t} = {FEE_BANDS[t]['range']}" for t in sorted(tiers) if t in FEE_BANDS)
+    return "\n\n".join(blocks) + f"\nFee band legend: {legend}\n{FEE_DISCLAIMER}"
+
+
 def _format_assessment_context(memory: Any, assessment: dict[str, Any] | None) -> str:
     """Format student profile, skills, and submitted 10-field assessment results for the prompt."""
     parts: list[str] = []
@@ -314,10 +433,13 @@ def build_context(
             f"- {field}: {', '.join(names)}" for field, names in by_field.items()
         )
     student_ctx = _format_assessment_context(memory, assessment)
+    guides = format_field_guides(select_field_guides(text, memory, history))
+    guides_block = f"Retrieved Field Guides (universities, fee bands, scope, industry demand):\n{guides}\n\n" if guides else ""
     return (
         f"Supported Career Fields (10): {fields_summary}\n\n"
         f"{student_ctx}\n\n"
         f"Retrieved Knowledge Base Records:\n{body}\n\n"
+        f"{guides_block}"
         f"Disclaimer: {disclaimer}"
     )
 
@@ -331,7 +453,7 @@ def _sanitize_error(message: str, api_key: str | None) -> str:
 
 def _call(url: str, api_key: str, payload: dict[str, Any] | None, timeout: float) -> dict[str, Any]:
     """One HTTPS call to the Gemini API (POST with JSON, or GET when payload is None)."""
-    headers = {"x-goog-api-key": api_key}
+    headers = {"x-goog-api-key": api_key, "User-Agent": USER_AGENT}
     data = None
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
@@ -370,7 +492,8 @@ def pick_model(api_key: str, timeout: float = 10) -> str:
     return max(candidates, key=_version) if candidates else DEFAULT_MODEL
 
 
-def _error_message(exc: Exception, api_key: str | None = None) -> str:
+def _error_message(exc: Exception, api_key: str | None = None, provider: str = "gemini") -> str:
+    name = PROVIDER_LABELS.get(provider, "AI")
     if isinstance(exc, error.HTTPError):
         detail = ""
         try:
@@ -378,17 +501,90 @@ def _error_message(exc: Exception, api_key: str | None = None) -> str:
         except Exception:
             pass
         if exc.code in (400, 401, 403):
-            return "The Gemini API key was rejected. Please check it in Settings or .env."
+            base = f"The {name} API key was rejected. Please check it in Settings or .env."
+            if detail:
+                base += f" Google says: {detail[:200]}"
+            return _sanitize_error(base, api_key)
         if exc.code == 429:
-            return "Gemini is busy or the free quota is used up. Please try again in a minute."
+            return f"{name} is busy or the free quota is used up. Please try again in a minute."
         if exc.code == 404:
-            return "The Gemini model was not found. Open Settings and verify the selected model."
-        return _sanitize_error(f"Gemini returned an error ({exc.code}). {detail}".strip(), api_key)
+            return f"The {name} model was not found. Open Settings and verify the selected model."
+        return _sanitize_error(f"{name} returned an error ({exc.code}). {detail}".strip(), api_key)
     if isinstance(exc, (error.URLError, TimeoutError, OSError)):
         return "Generative AI needs an internet connection. Please check your network."
     if isinstance(exc, (json.JSONDecodeError, ValueError, TypeError)):
         return "Received an unexpected response from the AI service. Please retry."
     return _sanitize_error(f"Generative AI error: {exc}", api_key)
+
+
+def _groq_request(
+    messages: list[dict[str, str]], api_key: str, model: str, timeout: float
+) -> dict[str, Any]:
+    """One HTTP call to Groq. Raises the urllib/ValueError exception on failure."""
+    payload: dict[str, Any] = {
+        "model": model,
+        "messages": messages,
+        "temperature": 0.45,
+        "max_tokens": MAX_OUTPUT_TOKENS,
+    }
+    if "gpt-oss" in model:
+        payload["reasoning_effort"] = "low"  # keep the token budget for the visible answer
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "User-Agent": USER_AGENT,
+    }
+    req = request.Request(GROQ_API_URL, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    with request.urlopen(req, timeout=timeout) as response:
+        data = json.loads(response.read().decode("utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Invalid JSON response format from AI service.")
+    return data
+
+
+def _ask_groq(
+    clean_q: str,
+    history: list[tuple[str, str]],
+    context: str,
+    api_key: str,
+    model: str,
+    timeout: float,
+) -> tuple[str | None, str | None]:
+    """GENERATE with Groq (OpenAI-compatible chat completions). Returns (answer, None) or (None, error).
+
+    If the chosen model does not exist (HTTP 404, e.g. Groq retired it), the other known models are tried.
+    """
+    chosen = model if model and model != "auto" and not model.startswith("gemini") else DEFAULT_GROQ_MODEL
+    messages: list[dict[str, str]] = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for role, text in history[-MAX_HISTORY_MESSAGES:]:
+        messages.append({"role": "user" if role == "user" else "assistant", "content": str(text)[:700]})
+    messages.append(
+        {
+            "role": "user",
+            "content": f"Student question: {clean_q}\n\nCareerCompass DATA (trusted facts, salaries are approximate):\n{context}",
+        }
+    )
+    candidates = [chosen] + [m for m in GROQ_MODELS if m != chosen]
+    data: dict[str, Any] | None = None
+    last_error = "Groq could not be reached."
+    for candidate in candidates:
+        try:
+            data = _groq_request(messages, api_key, candidate, timeout)
+            break
+        except error.HTTPError as exc:
+            last_error = _error_message(exc, api_key, "groq")
+            if exc.code != 404:
+                return None, last_error
+        except Exception as exc:
+            return None, _error_message(exc, api_key, "groq")
+    if data is None:
+        return None, last_error
+    choices = data.get("choices")
+    message = choices[0].get("message") if isinstance(choices, list) and choices and isinstance(choices[0], dict) else None
+    text = str(message.get("content") or "").strip() if isinstance(message, dict) else ""
+    if not text:
+        return None, "Groq sent an empty answer. Please try again."
+    return text, None
 
 
 def ask_llm(
@@ -404,11 +600,13 @@ def ask_llm(
     if provider.lower() not in SUPPORTED_PROVIDERS:
         return None, f"Unsupported LLM provider '{provider}'. Supported: {', '.join(SUPPORTED_PROVIDERS)}."
     if not (api_key or "").strip():
-        return None, "No Gemini API key is configured."
+        return None, f"No {PROVIDER_LABELS.get(provider.lower(), 'AI')} API key is configured."
 
     clean_q, validation_err = validate_user_input(question)
     if validation_err:
         return None, validation_err
+    if provider.lower() == "groq":
+        return _ask_groq(clean_q, history, context, api_key, model, timeout)
 
     chosen_model = DEFAULT_MODEL if not model or model == "auto" else model
     contents: list[dict[str, Any]] = []
@@ -419,7 +617,7 @@ def ask_llm(
     payload = {
         "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": contents,
-        "generationConfig": {"temperature": 0.45, "maxOutputTokens": 1000},
+        "generationConfig": {"temperature": 0.45, "maxOutputTokens": MAX_OUTPUT_TOKENS},
     }
     try:
         data = _call(f"{API_ROOT}/models/{chosen_model}:generateContent", api_key, payload, timeout)

@@ -1,7 +1,7 @@
 # CareerCompass: An AI-Based Career Guidance Chatbot for Pakistani Students
 
 **Course:** CS-280 (Artificial Intelligence)  
-**Status:** Project Skeleton Initialized
+**Status:** Working app: NLP/ML core + optional Generative AI (Gemini) counsellor
 
 ---
 
@@ -28,7 +28,7 @@ To ensure accessibility across Pakistan, CareerCompass is designed to understand
 
 ---
 
-## Planned Features
+## Features
 
 - **Career Match Quiz:** Interactive interest, aptitude, and academic-background quiz to rank the best-fitting fields out of the 10 supported domains.
 - **Skill-Gap Analysis:** Compares a student's current technical and soft skills against target field requirements and highlights what to learn next.
@@ -109,3 +109,50 @@ careercompass-chatbot/
    ```bash
    pytest
    ```
+
+
+---
+
+## AI techniques (how and why)
+
+| Layer | Technique | Why |
+|---|---|---|
+| Text cleaning | Lower-casing, Roman Urdu mapping, rapidfuzz typo correction | Students mix English and Roman Urdu and make spelling mistakes |
+| Intent detection | TF-IDF (word + character n-grams) + Logistic Regression, 16 intents | Fast, explainable, works offline |
+| Career matching | TF-IDF + cosine similarity over 40 careers | Ranks careers against quiz answers and skills |
+| Smart mode (optional) | Retrieval-Augmented Generation (RAG) + Google Gemini | Natural answers to any wording, grounded in the project's own data |
+
+### Smart mode (Generative AI)
+1. **Retrieve:** TF-IDF cosine similarity finds the most relevant careers (`data/careers.json`) and field guides (`chatbot/field_guides.py`: 12 fields with roadmap, universities, approximate fee levels, scope and industry demand). The last user messages are included so follow-up questions work.
+2. **Augment:** the retrieved facts, the student's assessment results (quiz answers, skills, interests) and the last 12 messages of the current chat are put in the prompt.
+3. **Generate:** the configured LLM (Groq `openai/gpt-oss-120b` or Google Gemini) writes the answer. The system prompt asks it to separate CareerCompass data, approximate estimates and general guidance, and never to invent exact fees or cut-offs.
+
+Without an API key the app still works with the offline NLP engine, and the sidebar shows **Offline NLP** instead of **Smart AI**.
+
+Limits: input up to 1500 characters, 15 AI requests per minute, friendly error messages, and a **Retry** button.
+Memory is **session-based** (current chat plus saved chat history on the same device). It is not permanent AI memory.
+Fees are approximate bands, not official figures: always verify on the university website.
+
+## Setup
+```
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+### API key (never commit it)
+* **Local:** copy `.env.example` to `.env`, set `LLM_PROVIDER=groq` and `GROQ_API_KEY=your key` (or `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=...`). `.env` is in `.gitignore`.
+* **Streamlit Community Cloud:** App settings -> Secrets, add:
+```
+LLM_PROVIDER = "groq"
+GROQ_API_KEY = "your key"
+```
+* Optional: `GROQ_MODEL` (default `openai/gpt-oss-120b`) or `GEMINI_MODEL` (`auto` picks the newest stable flash model). Groq has a free tier without a credit card; the Gemini free tier is not available for every project or region.
+
+## Tests
+```
+python -m pytest -q
+```
+The Gemini service is never called in tests: HTTP is mocked, so the tests run offline.
+
+## Deployment note
+On Streamlit Community Cloud the disk is temporary, so saved chats and accounts can disappear when the app restarts.
