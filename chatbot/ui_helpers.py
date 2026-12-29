@@ -636,6 +636,7 @@ NAV_ITEMS: list[tuple[str, str, str]] = [
     ("universities", "🎓", "Pakistan Universities"),
     ("compare", "⇄", "Career Comparison"),
     ("saved", "★", "Saved Career Plans"),
+    ("training", "◈", "NLP & Model Training"),
     ("settings", "⚙", "Settings"),
 ]
 

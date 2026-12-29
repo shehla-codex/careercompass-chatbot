@@ -17,11 +17,14 @@ from __future__ import annotations
 import hashlib
 import html
 
+import pandas as pd
 import streamlit as st
 
 from chatbot.auth import GUEST_NAME, AuthStore, normalize_username
 from chatbot.conversation import ConversationManager
 from chatbot.intents import IntentClassifier
+from chatbot.nlp import build_vocabulary, correct_typos, normalize_roman_urdu, preprocess
+from chatbot.training import run_training
 from chatbot.field_guides import (
     CAREER_FIELD_TO_GUIDES,
     FEE_BANDS,
@@ -1384,7 +1387,45 @@ def page_settings() -> None:
         )
 
 
+def page_training() -> None:
+    st.title("NLP & Model Training")
+
+    st.subheader("1. NLP pipeline (live demo)")
+    text = st.text_input("Type a sentence", "mujhe softwre enginer ki salary batao")
+    if text.strip():
+        tokens = preprocess(text)
+        urdu = normalize_roman_urdu(tokens)
+        fixed = correct_typos(urdu, build_vocabulary())
+        st.write("**Tokens (stopwords removed):**", " | ".join(tokens))
+        st.write("**Roman Urdu mapped to English:**", " | ".join(urdu))
+        st.write("**Typos corrected:**", " | ".join(fixed))
+        result = get_classifier().predict(text)
+        st.success(f"Intent: {result['intent']}  (confidence {result['confidence']:.0%})")
+
+    st.subheader("2. Train and evaluate the model")
+    if st.button("Train model", type="primary"):
+        with st.spinner("Training..."):
+            st.session_state["report"] = run_training()
+    report = st.session_state.get("report")
+    if not report:
+        return
+    cols = st.columns(4)
+    cols[0].metric("Training sentences", report["train_samples"])
+    cols[1].metric("Test sentences", report["test_samples"])
+    cols[2].metric("Test accuracy", f"{report['test_accuracy']:.1%}")
+    cols[3].metric("Macro F1", f"{report['test_f1']:.1%}")
+    st.write("**Model comparison (5-fold cross-validation)**")
+    st.table({"Model": list(report["comparison"]),
+              "Accuracy": [f"{v:.1%}" for v in report["comparison"].values()]})
+    st.write(f"**Without NLP preprocessing:** {report['cv_without_nlp']:.1%}  |  "
+             f"**With NLP:** {report['cv_with_nlp']:.1%}  |  **Best C:** {report['best_C']}")
+    st.write("**Confusion matrix** (rows = actual, columns = predicted)")
+    st.dataframe(pd.DataFrame(report["confusion_matrix"],
+                              index=report["labels"], columns=report["labels"]))
+
+
 PAGES = {
+    "training": page_training,
     "dashboard": page_dashboard,
     "assessment": page_assessment,
     "chat": page_chat,

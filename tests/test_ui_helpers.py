@@ -149,7 +149,7 @@ def test_both_themes_style_the_chat_input_sidebar_and_mobile():
         assert css.startswith("<style>") and css.rstrip().endswith("</style>")
 
 
-def test_sidebar_menu_has_all_nine_saas_pages_in_order():
+def test_sidebar_menu_has_all_ten_saas_pages_in_order():
     assert [key for key, _, _ in NAV_ITEMS] == [
         "dashboard",
         "assessment",
@@ -159,6 +159,7 @@ def test_sidebar_menu_has_all_nine_saas_pages_in_order():
         "universities",
         "compare",
         "saved",
+        "training",
         "settings",
     ]
     assert len(QUICK_ACTIONS) == 4

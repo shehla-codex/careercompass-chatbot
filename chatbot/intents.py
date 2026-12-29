@@ -49,6 +49,24 @@ def load_intents_dataset(intents_path: str | Path = _DEFAULT_INTENTS_PATH) -> li
     return list(data.get("intents", []))
 
 
+def build_features() -> FeatureUnion:
+    """Word n-grams (keywords) + character n-grams (spelling variants, typos)."""
+    return FeatureUnion(
+        [
+            ("word", TfidfVectorizer(analyzer="word", ngram_range=(1, 2), sublinear_tf=True)),
+            ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True)),
+        ]
+    )
+
+
+def _tuned_c() -> float:
+    """C found by train_model.py, or 8.0 if training has not been run."""
+    try:
+        return float(json.loads((_BASE_DIR / "models" / "best_params.json").read_text())["C"])
+    except (OSError, ValueError, KeyError):
+        return 8.0
+
+
 class IntentClassifier:
     """TF-IDF (word + char_wb n-grams) + LogisticRegression intent classifier.
 
@@ -62,6 +80,7 @@ class IntentClassifier:
         model_path: str | Path | None = None,
         threshold: float = 0.35,
         auto_load: bool = False,
+        C: float | None = None,
     ) -> None:
         if not 0.0 <= threshold <= 1.0:
             raise ValueError("threshold must be between 0.0 and 1.0")
@@ -69,6 +88,7 @@ class IntentClassifier:
         self.intents_path = Path(intents_path)
         self.model_path = Path(model_path) if model_path is not None else None
         self.threshold = float(threshold)
+        self.C = float(C) if C is not None else _tuned_c()
 
         self.vectorizer: FeatureUnion | None = None
         self.classifier: LogisticRegression | None = None
@@ -97,32 +117,11 @@ class IntentClassifier:
         if not texts:
             raise ValueError(f"No training patterns found in {path}")
 
-        # Combine word n-grams (semantic keywords/phrases) with character n-grams
-        # (robust to Roman Urdu spelling variants and minor typos).
-        self.vectorizer = FeatureUnion(
-            transformer_list=[
-                (
-                    "word",
-                    TfidfVectorizer(
-                        analyzer="word",
-                        ngram_range=(1, 2),
-                        sublinear_tf=True,
-                    ),
-                ),
-                (
-                    "char",
-                    TfidfVectorizer(
-                        analyzer="char_wb",
-                        ngram_range=(2, 5),
-                        sublinear_tf=True,
-                    ),
-                ),
-            ]
-        )
+        self.vectorizer = build_features()
         X_train = self.vectorizer.fit_transform(texts)
 
         self.classifier = LogisticRegression(
-            C=8.0,
+            C=self.C,
             max_iter=1000,
             random_state=42,
         )
